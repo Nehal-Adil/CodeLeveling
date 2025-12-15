@@ -3,6 +3,7 @@ import cors from "cors";
 import cookieParser from "cookie-parser";
 
 // import routes
+import authRouter from "./routes/auth.route.js";
 
 const app = express();
 
@@ -18,5 +19,6 @@ app.get("/", (req, res) => {
 });
 
 // routes
+app.use("/api/v1/auth", authRouter);
 
 export default app;
