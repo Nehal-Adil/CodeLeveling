@@ -11,18 +11,25 @@ export const getJudge0languageId = (language) => {
 };
 
 export const submitBatch = async (submissions) => {
-  const { data } = await axios.post(
-    `${process.env.JUDGE0_API_URL}/submissions/batch?base64_encoded=false`,
-    { submissions }
-  );
+  try {
+    console.log("Submitting batch with: ", submissions.length, "submissions");
 
-  console.log("Submission Results: ", data);
+    const { data } = await axios.post(
+      `${process.env.JUDGE0_API_URL}/submissions/batch?base64_encoded=false`,
+      { submissions }
+    );
 
-  return data; // [{token}, {token}, {token}]
+    console.log("Submission Results: ", data);
+
+    return data; // [{token}, {token}, {token}]
+  } catch (error) {
+    console.error("submitBatch Error:", error.response?.data || error.message);
+    throw new Error(`Judge0 batch submission failed: ${error.message}`);
+  }
 };
 
 const sleep = (ms) => {
-  new Promise((resolve) => setTimeout(resolve, ms));
+  return new Promise((resolve) => setTimeout(resolve, ms));
 };
 
 export const pollBatchResults = async (tokens) => {

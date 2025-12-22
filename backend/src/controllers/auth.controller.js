@@ -7,7 +7,7 @@ const register = async (req, res) => {
   const { name, email, password } = req.body;
 
   try {
-    const existingUser = await db.user({
+    const existingUser = await db.user.findUnique({
       where: { email },
     });
     if (existingUser) {
