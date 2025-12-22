@@ -1,7 +1,7 @@
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
-import db from "../config/db.js";
-import { UserRole } from "../../generated/prisma/client.js";
+import { db } from "../config/db.js";
+import { UserRole } from "../../generated/prisma/index.js";
 
 const register = async (req, res) => {
   const { name, email, password } = req.body;

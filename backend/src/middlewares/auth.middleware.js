@@ -1,5 +1,5 @@
 import jwt from "jsonwebtoken";
-import { db } from "../config/db";
+import { db } from "../config/db.js";
 
 export const authMiddleware = async (req, res, next) => {
   try {
@@ -28,6 +28,26 @@ export const authMiddleware = async (req, res, next) => {
     next();
   } catch (error) {
     console.error("Error in auth middleware: ", error);
+    return res.status(500).json({ message: "Internal server error" });
+  }
+};
+
+export const isAdmin = async (req, res, next) => {
+  try {
+    const userId = req.user.id;
+
+    const user = await db.user.findUnique({
+      where: { id: userId },
+      select: { role: true },
+    });
+
+    if (!user || user.role !== "ADMIN") {
+      return res.status(403).json({ message: "Unauthorized - User is not an admin" });
+    }
+
+    next();
+  } catch (error) {
+    console.error("Error in isAdmin middleware: ", error);
     return res.status(500).json({ message: "Internal server error" });
   }
 };
