@@ -1,11 +1,25 @@
 import React from "react";
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, Navigate } from "react-router-dom";
+import { Home, Login, Singup } from "./pages";
 
 function App() {
+  let authUser = null;
+
   return (
     <div className="flex flex-col items-center justify-start">
       <Routes>
-        <Route path="/login" element={<Login />} />
+        <Route
+          path="/"
+          element={authUser ? <Home /> : <Navigate to={"/login"} />}
+        />
+        <Route
+          path="/signup"
+          element={!authUser ? <Singup /> : <Navigate to={"/"} />}
+        />
+        <Route
+          path="/login"
+          element={!authUser ? <Login /> : <Navigate to={"/"} />}
+        />
       </Routes>
     </div>
   );
