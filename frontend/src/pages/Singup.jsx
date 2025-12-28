@@ -4,7 +4,8 @@ import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Code, Eye, EyeOff, Loader2, Lock, Mail } from "lucide-react";
-import AuthImagePattern from "../components/AuthImagePattern";
+import { useAuthStore } from "../store/useAuthStore";
+import { AuthImagePattern } from "../components/index";
 
 const signupSchema = z.object({
   name: z.string().min(3).max(50).optional(),
@@ -16,6 +17,8 @@ const signupSchema = z.object({
 });
 
 function Singup() {
+  const { signup, isSigninUp } = useAuthStore();
+
   const [showPassword, setShowPassword] = useState(false);
 
   const {
@@ -27,7 +30,12 @@ function Singup() {
   });
 
   const onSubmit = async (data) => {
-    console.log(data);
+    try {
+      await signup(data);
+      console.log("Signup data: ", data);
+    } catch (error) {
+      console.log("Error in signup: ", error);
+    }
   };
 
   return (
@@ -138,9 +146,16 @@ function Singup() {
             <button
               type="submit"
               className="btn btn-primary w-full"
-              // disabled={isSigninUp}
+              disabled={isSigninUp}
             >
-              Signup
+              {isSigninUp ? (
+                <>
+                  <Loader2 className="h-5 w-5 animate-spin" />
+                  Loading...
+                </>
+              ) : (
+                "Sign in"
+              )}
             </button>
           </form>
 

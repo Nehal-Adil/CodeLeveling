@@ -5,6 +5,7 @@ import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Code, Eye, EyeOff, Loader2, Lock, Mail } from "lucide-react";
 import AuthImagePattern from "../components/AuthImagePattern";
+import { useAuthStore } from "../store/useAuthStore";
 
 const loginSchema = z.object({
   email: z.email("Enter a valid email"),
@@ -15,6 +16,8 @@ const loginSchema = z.object({
 });
 
 function Login() {
+  const { login, isLoggingIn } = useAuthStore();
+
   const [showPassword, setShowPassword] = useState(false);
 
   const {
@@ -26,7 +29,12 @@ function Login() {
   });
 
   const onSubmit = async (data) => {
-    console.log(data);
+    try {
+      await login(data);
+      console.log("Login data: ", data);
+    } catch (error) {
+      console.log("Error in login: ", error);
+    }
   };
 
   return (
@@ -112,9 +120,16 @@ function Login() {
             <button
               type="submit"
               className="btn btn-primary w-full"
-              // disabled={isSigninUp}
+              disabled={isLoggingIn}
             >
-              Login
+              {isLoggingIn ? (
+                <>
+                  <Loader2 className="h-5 w-5 animate-spin" />
+                  Loading...
+                </>
+              ) : (
+                "Login"
+              )}
             </button>
           </form>
 
