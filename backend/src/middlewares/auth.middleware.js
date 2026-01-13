@@ -1,5 +1,7 @@
 import jwt from "jsonwebtoken";
-import { db } from "../config/db.js";
+import { eq } from "drizzle-orm";
+import { db } from "../db/index.js";
+import { users } from "../db/schema/user.js";
 
 export const authMiddleware = async (req, res, next) => {
   try {
@@ -16,10 +18,11 @@ export const authMiddleware = async (req, res, next) => {
       return res.status(401).json({ message: "Unauthorized - Invalid token" });
     }
 
-    const user = await db.user.findUnique({
-      where: { id: decoded.id },
-      select: { id: true, name: true, email: true, role: true },
-    });
+    const [user] = await db
+      .select({ id: users.id, name: users.name, email: users.email, role: users.role })
+      .from(users)
+      .where(eq(users.id, decoded.id))
+      .limit(1);
     if (!user) {
       return res.status(404).json({ message: "User not found" });
     }
@@ -36,10 +39,11 @@ export const isAdmin = async (req, res, next) => {
   try {
     const userId = req.user.id;
 
-    const user = await db.user.findUnique({
-      where: { id: userId },
-      select: { role: true },
-    });
+    const user = await db
+      .select({ role: users.role })
+      .from(users)
+      .where(eq(users.id, userId))
+      .limit(1);
 
     if (!user || user.role !== "ADMIN") {
       return res.status(403).json({ message: "Unauthorized - User is not an admin" });

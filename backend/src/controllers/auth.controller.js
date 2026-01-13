@@ -1,29 +1,30 @@
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
-import { db } from "../config/db.js";
-import { UserRole } from "../../generated/prisma/index.js";
+import { eq } from "drizzle-orm";
+import { db } from "../db/index.js";
+import { users } from "../db/schema/user.js";
 
 const register = async (req, res) => {
   const { name, email, password } = req.body;
 
   try {
-    const existingUser = await db.user.findUnique({
-      where: { email },
-    });
-    if (existingUser) {
+    const existingUser = await db.select().from(users).where(eq(users.email, email)).limit(1);
+
+    if (existingUser.length > 0) {
       return res.status(400).json({ message: "User already exists" });
     }
 
     const hashedPassword = await bcrypt.hash(password, 10);
 
-    const newUser = await db.user.create({
-      data: {
+    const [newUser] = await db
+      .insert(users)
+      .values({
         name,
         email,
         password: hashedPassword,
-        role: UserRole.USER,
-      },
-    });
+        role: "USER",
+      })
+      .returning();
 
     const token = jwt.sign({ id: newUser.id }, process.env.JWT_SECRET, {
       expiresIn: process.env.JWT_EXPIRE || "7d",
@@ -54,9 +55,7 @@ const login = async (req, res) => {
   const { email, password } = req.body;
 
   try {
-    const user = await db.user.findUnique({
-      where: { email },
-    });
+    const [user] = await db.select().from(users).where(eq(users.email, email)).limit(1);
     if (!user) {
       return res.status(401).json({ message: "User not found" });
     }
