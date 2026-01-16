@@ -39,12 +39,13 @@ export const isAdmin = async (req, res, next) => {
   try {
     const userId = req.user.id;
 
-    const user = await db
-      .select({ role: users.role })
+    const [user] = await db
+      .select({ id: users.id, role: users.role })
       .from(users)
       .where(eq(users.id, userId))
       .limit(1);
 
+    // console.log(user);
     if (!user || user.role !== "ADMIN") {
       return res.status(403).json({ message: "Unauthorized - User is not an admin" });
     }

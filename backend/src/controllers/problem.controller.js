@@ -1,4 +1,7 @@
-import { db } from "../config/db.js";
+import { db } from "../db/index.js";
+import { problems } from "../db/schema/problem.js";
+import { eq } from "drizzle-orm";
+import { problemSolved } from "../db/schema/problemSolved.js";
 import { getJudge0languageId, pollBatchResults, submitBatch } from "../utils/judge0.utils.js";
 
 const createProblem = async (req, res) => {
@@ -21,7 +24,7 @@ const createProblem = async (req, res) => {
   try {
     for (const [language, solutionCode] of Object.entries(referenceSolutions)) {
       const languageId = getJudge0languageId(language);
-      // console.log("languageId: ", languageId);
+      console.log("languageId: ", languageId);
 
       if (!languageId) {
         return res.status(400).json({ message: `${language} is not supperted yet` });
@@ -56,19 +59,21 @@ const createProblem = async (req, res) => {
       console.log(`✅ All test cases for ${language} passed`);
     }
     // save problem to db
-    const newProblem = await db.problem.create({
-      data: {
+    const [newProblem] = await db
+      .insert(problems)
+      .values({
         title,
         description,
         difficulty,
         tags,
         example,
         constraints,
+        testcases,
         codeSnippets,
         referenceSolutions,
         userId: req.user.id,
-      },
-    });
+      })
+      .returning();
 
     res.status(201).json({
       success: true,
@@ -76,7 +81,8 @@ const createProblem = async (req, res) => {
       problem: newProblem,
     });
   } catch (error) {
-    console.log("Error in createProblem: ", error.message);
+    console.error("Error in createProblem:", error);
+    // console.error("PG cause:", error.cause);
     res.status(500).json({ message: "Internal Server Error" });
   }
 
@@ -85,16 +91,16 @@ const createProblem = async (req, res) => {
 
 const getAllProblems = async (req, res) => {
   try {
-    const problems = await db.problem.findMany();
+    const allProblems = await db.select().from(problems);
 
-    if (!problems) {
+    if (allProblems.length === 0) {
       return res.status(404).json({ message: "No problems found" });
     }
 
     res.status(200).json({
       success: true,
       message: "Problems retrieved successfully",
-      problems,
+      problems: allProblems,
     });
   } catch (error) {
     console.log("Error in getAllProblems: ", error.message);
@@ -106,9 +112,7 @@ const getProblemById = async (req, res) => {
   const { id } = req.params;
 
   try {
-    const problem = await db.problem.findUnique({
-      where: { id },
-    });
+    const [problem] = await db.select().from(problems).where(eq(problems.id, id)).limit(1);
     if (!problem) {
       return res.status(404).json({ message: "Problem not found" });
     }
@@ -139,9 +143,9 @@ const updateProblem = async (req, res) => {
   } = req.body;
 
   try {
-    const problem = await db.problem.update({
-      where: { id },
-      data: {
+    const [problem] = await db
+      .update(problems)
+      .set({
         title,
         description,
         difficulty,
@@ -151,8 +155,9 @@ const updateProblem = async (req, res) => {
         testcases,
         codeSnippets,
         referenceSolutions,
-      },
-    });
+      })
+      .where(eq(problems.id, id))
+      .returning();
 
     if (!problem) {
       return res.status(404).json({ message: "Problem not found" });
@@ -173,16 +178,12 @@ const deleteProblem = async (req, res) => {
   const { id } = req.params;
 
   try {
-    const problem = await db.problem.findUnique({
-      where: { id },
-    });
+    const [problem] = await db.select().from(problems).where(eq(problems.id, id)).limit(1);
     if (!problem) {
       return res.status(404).json({ message: "Problem not found" });
     }
 
-    await db.problem.delete({
-      where: { id },
-    });
+    await db.delete(problems).where(eq(problems.id, id));
 
     res.status(200).json({
       success: true,
@@ -197,10 +198,19 @@ const deleteProblem = async (req, res) => {
 
 const getSolvedProblemsByUser = async (req, res) => {
   try {
-    const problems = await db.problem.findMany({
-      where: { solvedBy: { some: { userId: req.user.id } } },
-      include: { solvedBy: { where: { userId: req.user.id } } },
-    });
+    const problems = await db
+      .select({
+        problem: problems,
+        solved: problemSolved,
+      })
+      .from(problems)
+      .innerJoin(problemSolved, eq(problemSolved.problemId, problems.id))
+      .where(eq(problemSolved.userId, req.user.id));
+
+    // .problem.findMany({
+    //   where: { solvedBy: { some: { userId: req.user.id } } },
+    //   include: { solvedBy: { where: { userId: req.user.id } } },
+    // });
 
     res.status(200).json({
       success: true,

@@ -1,5 +1,5 @@
 import { jsonb, pgEnum, pgTable, text, timestamp, uuid } from "drizzle-orm/pg-core";
-import { users } from "./user";
+import { users } from "./user.js";
 
 export const difficultyEnum = pgEnum("difficulty", ["EASY", "MEDIUM", "HARD"]);
 
@@ -28,9 +28,9 @@ export const problems = pgTable("problems", {
 
   testcases: jsonb("testcases").notNull(),
 
-  codeSnipperts: jsonb("codeSnippets").notNull(),
+  codeSnippets: jsonb("code_snippets").notNull(),
 
-  referenceSolutions: jsonb("referenceSolutions").notNull(),
+  referenceSolutions: jsonb("reference_solutions").notNull(),
 
   createdAt: timestamp("created_at").defaultNow(),
 

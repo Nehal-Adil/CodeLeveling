@@ -23,6 +23,7 @@ export const getJudge0languageName = (languageId) => {
 
 export const submitBatch = async (submissions) => {
   try {
+    console.log("Submitting payload:", JSON.stringify({ submissions }, null, 2));
     console.log("Submitting batch with: ", submissions.length, "submissions");
 
     const { data } = await axios.post(
