@@ -198,7 +198,7 @@ const deleteProblem = async (req, res) => {
 
 const getSolvedProblemsByUser = async (req, res) => {
   try {
-    const problems = await db
+    const solvedProblems = await db
       .select({
         problem: problems,
         solved: problemSolved,
@@ -215,7 +215,7 @@ const getSolvedProblemsByUser = async (req, res) => {
     res.status(200).json({
       success: true,
       message: "Solved problems retrieved successfully",
-      problems,
+      problems: solvedProblems,
     });
   } catch (error) {
     console.log("Error in getSolvedProblemsByUser: ", error.message);

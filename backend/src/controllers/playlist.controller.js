@@ -1,16 +1,43 @@
-import { db } from "../config/db.js";
+import { and, eq, inArray } from "drizzle-orm";
+import { db } from "../db/index.js";
+import { playlists } from "../db/schema/playlist.js";
+import { problems } from "../db/schema/problem.js";
+import { problemsInPlaylist } from "../db/schema/problemInPlaylist.js";
 
 const getAllListDetails = async (req, res) => {
   try {
-    const playlists = await db.playlist.findMany({
-      where: { userId: req.user.id },
-      include: { problems: { include: { problem: true } } },
-    });
+    const rows = await db
+      .select({ playlist: playlists, problem: problems })
+      .from(playlists)
+      .leftJoin(problemsInPlaylist, eq(problemsInPlaylist.playlistId, playlists.id))
+      .leftJoin(problems, eq(problemsInPlaylist.problemId, problems.id))
+      .where(eq(playlists.userId, req.user.id));
+
+    // Your "problem->id" field references a column "problems"."id", but the table "problems" is not part of the query! Did you forget to join it?
+
+    // .playlist.findMany({
+    //   where: { userId: req.user.id },
+    //   include: { problems: { include: { problem: true } } },
+    // });
+
+    const grouped = {};
+
+    for (const row of rows) {
+      const pid = row.playlist.id;
+      if (!grouped[pid]) {
+        grouped[pid] = { ...row.playlist, problems: [] };
+      }
+      if (row.problem) {
+        grouped[pid].problems.push(row.problem);
+      }
+    }
+
+    const result = Object.values(grouped);
 
     res.status(200).json({
       success: true,
       message: "Playlists retrieved successfully",
-      playlists,
+      playlists: result,
     });
   } catch (error) {
     console.log("Error in getAllListDetails: ", error.message);
@@ -22,12 +49,20 @@ const getPlaylistDetails = async (req, res) => {
   try {
     const { playlistId } = req.params;
 
-    const playlist = await db.playlist.findUnique({
-      where: { id: playlistId, userId: req.user.id },
-      include: {
-        problems: { include: { problem: true } },
-      },
-    });
+    const [playlist] = await db
+      .select({ playlist: playlists, problem: problems })
+      .from(playlists)
+      .leftJoin(problemsInPlaylist, eq(problemsInPlaylist.playlistId, playlists.id))
+      .leftJoin(problems, eq(problemsInPlaylist.problemId, problems.id))
+      .where(eq(playlists.id, playlistId))
+      .limit(1);
+
+    // .playlist.findUnique({
+    //   where: { id: playlistId, userId: req.user.id },
+    //   include: {
+    //     problems: { include: { problem: true } },
+    //   },
+    // });
 
     if (!playlist) {
       return res.status(404).json({ message: "Playlist not found" });
@@ -50,13 +85,14 @@ const createPlaylist = async (req, res) => {
 
     const userId = req.user.id;
 
-    const playlist = await db.playlist.create({
-      data: {
+    const playlist = await db
+      .insert(playlists)
+      .values({
         name,
         description,
         userId,
-      },
-    });
+      })
+      .returning();
 
     res.status(201).json({
       success: true,
@@ -80,18 +116,29 @@ const addProblemToPlaylist = async (req, res) => {
         .json({ message: "Problem ids must be an array with at least one element" });
     }
 
+    const values = problemIds.map((problemId) => ({
+      playlistId,
+      problemId,
+    }));
+
     // create records for each problem in the playlist
-    const problemsInPlaylist = await db.problemsInPlaylist.createMany({
-      data: problemIds.map((problemId) => ({
-        playlistId,
-        problemId,
-      })),
-    });
+    await db
+      .insert(problemsInPlaylist)
+      .values(values)
+      .onConflictDoNothing({
+        target: [problemsInPlaylist.playlistId, problemsInPlaylist.problemId],
+      });
+
+    // .problemsInPlaylist.createMany({
+    //   data: problemIds.map((problemId) => ({
+    //     playlistId,
+    //     problemId,
+    //   })),
+    // });
 
     res.status(201).json({
       success: true,
       message: "Problems added to playlist successfully",
-      problemsInPlaylist,
     });
   } catch (error) {
     console.log("Error in addProblemToPlaylist: ", error.message);
@@ -103,14 +150,11 @@ const deletePlaylist = async (req, res) => {
   try {
     const { playlistId } = req.params;
 
-    const playlist = await db.playlist.delete({
-      where: { id: playlistId },
-    });
+    await db.delete(playlists).where(eq(playlists.id, playlistId));
 
     res.status(200).json({
       success: true,
       message: "Playlist deleted successfully",
-      playlist,
     });
   } catch (error) {
     console.log("Error in deletePlaylist: ", error.message);
@@ -129,17 +173,25 @@ const removeProblemFromPlaylist = async (req, res) => {
         .json({ message: "Problem ids must be an array with at least one element" });
     }
 
-    const deleteProblem = await db.problemsInPlaylist.deleteMany({
-      where: {
-        playlistId,
-        problemId: { in: problemIds },
-      },
-    });
+    await db
+      .delete(problemsInPlaylist)
+      .where(
+        and(
+          eq(problemsInPlaylist.playlistId, playlistId),
+          inArray(problemsInPlaylist.problemId, problemIds)
+        )
+      );
+
+    // .problemsInPlaylist.deleteMany({
+    //   where: {
+    //     playlistId,
+    //     problemId: { in: problemIds },
+    //   },
+    // });
 
     res.status(200).json({
       success: true,
       message: "Problems removed from playlist successfully",
-      deleteProblem,
     });
   } catch (error) {
     console.log("Error in removeProblemFromPlaylist: ", error.message);
