@@ -1,16 +1,19 @@
-import { db } from "../config/db.js";
+import { and, count, eq, sql } from "drizzle-orm";
+import { db } from "../db/index.js";
+import { submissions } from "../db/schema/submission.js";
 
 const getAllSubmissions = async (req, res) => {
   try {
     const userId = req.user.id;
 
-    const submissions = await db.submission.findMany({
-      where: { userId: userId },
-    });
+    const userSubmissions = await db
+      .select()
+      .from(submissions)
+      .where(eq(submissions.userId, userId));
 
     res.status(200).json({
       message: "Submissions retrieved successfully",
-      submissions,
+      submissions: userSubmissions,
     });
   } catch (error) {
     console.error("Error in getAllSubmissions: ", error);
@@ -23,13 +26,14 @@ const getSubmissionsForProblem = async (req, res) => {
     const userId = req.user.id;
     const problemId = req.params.problemId;
 
-    const submissions = await db.submission.findMany({
-      where: { userId: userId, problemId: problemId },
-    });
+    const userSubmissions = await db
+      .select()
+      .from(submissions)
+      .where(and(eq(submissions.userId, userId), eq(submissions.problemId, problemId)));
 
     res.status(200).json({
       message: "Submissions retrieved successfully",
-      submissions,
+      submissions: userSubmissions,
     });
   } catch (error) {
     console.error("Error in getSubmissionsForProblem: ", error);
@@ -41,13 +45,16 @@ const getAllSubmissionsForProblem = async (req, res) => {
   try {
     const problemId = req.params.problemId;
 
-    const submission = await db.submission.count({
-      where: { problemId: problemId },
-    });
+    const submission = await db
+      .select({ count: sql`count(*)` })
+      .from(submissions)
+      .where(eq(submissions.problemId, problemId));
+
+    const count = Number(submission[0].count);
 
     res.status(200).json({
       message: "Submissions count retrieved successfully",
-      count: submission,
+      count,
     });
   } catch (error) {
     console.error("Error in getAllSubmissionsForProblem: ", error);
