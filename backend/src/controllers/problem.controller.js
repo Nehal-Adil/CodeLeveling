@@ -1,6 +1,6 @@
 import { db } from "../db/index.js";
 import { problems } from "../db/schema/problem.js";
-import { eq } from "drizzle-orm";
+import { and, eq } from "drizzle-orm";
 import { problemSolved } from "../db/schema/problemSolved.js";
 import { getJudge0languageId, pollBatchResults, submitBatch } from "../utils/judge0.utils.js";
 
@@ -91,7 +91,30 @@ const createProblem = async (req, res) => {
 
 const getAllProblems = async (req, res) => {
   try {
-    const allProblems = await db.select().from(problems);
+    const rows = await db
+      .select({ problem: problems, solved: problemSolved })
+      .from(problems)
+      .leftJoin(
+        problemSolved,
+        and(eq(problemSolved.problemId, problems.id), eq(problemSolved.userId, req.user.id))
+      );
+
+    // If you want Prisma-like shape (each problem with solvedBy array)
+    const grouped = {};
+
+    for (const row of rows) {
+      const id = row.problem.id;
+
+      if (!grouped[id]) {
+        grouped[id] = { ...row.problem, solvedBy: [] };
+      }
+
+      if (row.solved) {
+        grouped[id].solvedBy.push(row.solved);
+      }
+    }
+
+    const allProblems = Object.values(grouped);
 
     if (allProblems.length === 0) {
       return res.status(404).json({ message: "No problems found" });

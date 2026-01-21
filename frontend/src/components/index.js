@@ -4,6 +4,7 @@ import Layout from "./Layout";
 import LogoutButton from "./LogoutButton";
 import AdminRoute from "./AdminRoute";
 import CreateProblemForm from "./CreateProblemForm";
+import ProblemTable from "./ProblemTable";
 
 export {
   Navbar,
@@ -12,4 +13,5 @@ export {
   LogoutButton,
   AdminRoute,
   CreateProblemForm,
+  ProblemTable,
 };
