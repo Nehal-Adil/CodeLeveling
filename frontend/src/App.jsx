@@ -1,10 +1,10 @@
 import React, { useEffect } from "react";
 import { Toaster } from "react-hot-toast";
 import { Routes, Route, Navigate } from "react-router-dom";
-import { Home, Login, Singup } from "./pages";
+import { AddProblem, Home, Login, Singup } from "./pages";
 import { useAuthStore } from "./store/useAuthStore";
 import { Loader } from "lucide-react";
-import Layout from "./components/Layout";
+import { AdminRoute, Layout } from "./components";
 
 function App() {
   const { authUser, checkAuth, isCheckingAuth } = useAuthStore();
@@ -40,6 +40,12 @@ function App() {
           path="/login"
           element={!authUser ? <Login /> : <Navigate to={"/"} />}
         />
+        <Route element={<AdminRoute />}>
+          <Route
+            path="/add-problem"
+            element={authUser ? <AddProblem /> : <Navigate to="/" />}
+          />
+        </Route>
       </Routes>
     </div>
   );

@@ -13,11 +13,11 @@ function Navbar() {
         {/* Logo Section */}
         <Link to="/" className="flex items-center gap-3 cursor-pointer">
           <img
-            src="/leetlab.svg"
+            src="/logo.svg"
             className="h-18 w-18 bg-primary/20 text-primary border-none px-2 py-2 rounded-full"
           />
           <span className="text-lg md:text-2xl font-bold tracking-tight text-white hidden md:block">
-            Leetlab
+            Code Leveling
           </span>
         </Link>
 
@@ -32,7 +32,7 @@ function Navbar() {
                 <img
                   src={
                     authUser?.image ||
-                    "https://avatar.iran.liara.run/public/boy"
+                    "https://ui-avatars.com/api/?name=John+Doe"
                   }
                   alt="User Avatar"
                   className="object-cover"

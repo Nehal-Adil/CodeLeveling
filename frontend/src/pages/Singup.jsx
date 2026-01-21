@@ -154,7 +154,7 @@ function Singup() {
                   Loading...
                 </>
               ) : (
-                "Sign in"
+                "Sign up"
               )}
             </button>
           </form>
