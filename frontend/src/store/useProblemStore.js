@@ -1,13 +1,13 @@
 import { create } from "zustand";
-import { axiosInstance } from "../lib/axios";
+import { axiosInstance } from "../lib/axios.js";
 import { toast } from "react-hot-toast";
 
 export const useProblemStore = create((set) => ({
+  isProblemLoading: false,
+  isProblemsLoading: false,
   problems: [],
   problem: null,
   solvedProblems: [],
-  isProblemsLoading: false,
-  isProblemLoading: false,
 
   getAllProblems: async () => {
     try {
@@ -28,6 +28,7 @@ export const useProblemStore = create((set) => ({
     try {
       set({ isProblemLoading: true });
       const res = await axiosInstance.get(`/problems/get-problem/${id}`);
+      // console.log("DATA: ", res.data.problem);
       set({ problem: res.data.problem });
 
       toast.success(res.data.message);

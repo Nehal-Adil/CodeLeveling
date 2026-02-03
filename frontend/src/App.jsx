@@ -1,7 +1,7 @@
 import React, { useEffect } from "react";
 import { Toaster } from "react-hot-toast";
 import { Routes, Route, Navigate } from "react-router-dom";
-import { AddProblem, Home, Login, Singup } from "./pages";
+import { AddProblem, Home, Login, Problem, Singup } from "./pages";
 import { useAuthStore } from "./store/useAuthStore";
 import { Loader } from "lucide-react";
 import { AdminRoute, Layout } from "./components";
@@ -40,6 +40,12 @@ function App() {
           path="/login"
           element={!authUser ? <Login /> : <Navigate to={"/"} />}
         />
+
+        <Route
+          path="/problem/:id"
+          element={authUser ? <Problem /> : <Navigate to="/login" />}
+        />
+
         <Route element={<AdminRoute />}>
           <Route
             path="/add-problem"
