@@ -7,6 +7,8 @@ import CreateProblemForm from "./CreateProblemForm";
 import ProblemTable from "./ProblemTable";
 import SubmissionResults from "./Submission";
 import SubmissionsList from "./SubmissionList";
+import CreatePlaylistModal from "./CreatePlaylistModal";
+import AddToPlaylist from "./AddToPlaylist";
 
 export {
   Navbar,
@@ -18,4 +20,6 @@ export {
   ProblemTable,
   SubmissionResults,
   SubmissionsList,
+  CreatePlaylistModal,
+  AddToPlaylist,
 };
