@@ -5,6 +5,7 @@ import { AddProblem, Home, Login, Problem, Singup } from "./pages";
 import { useAuthStore } from "./store/useAuthStore";
 import { Loader } from "lucide-react";
 import { AdminRoute, Layout } from "./components";
+import LandingPage from "./pages/LandingPage";
 
 function App() {
   const { authUser, checkAuth, isCheckingAuth } = useAuthStore();
@@ -25,7 +26,9 @@ function App() {
     <div className="flex flex-col items-center justify-start">
       <Toaster />
       <Routes>
-        <Route path="/" element={<Layout />}>
+        <Route path="/" element={<LandingPage />} />
+
+        <Route path="/home" element={<Layout />}>
           <Route
             index
             element={authUser ? <Home /> : <Navigate to={"/login"} />}
