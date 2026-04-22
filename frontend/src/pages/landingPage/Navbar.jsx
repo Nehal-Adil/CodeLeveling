@@ -1,3 +1,4 @@
+import { MoonIcon, SunIcon } from "lucide-react";
 import React from "react";
 
 function Navbar() {

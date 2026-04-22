@@ -5,7 +5,7 @@ import { AddProblem, Home, Login, Problem, Singup } from "./pages";
 import { useAuthStore } from "./store/useAuthStore";
 import { Loader } from "lucide-react";
 import { AdminRoute, Layout } from "./components";
-import LandingPage from "./pages/LandingPage";
+import LandingPage from "./pages/landingPage/LandingPage";
 
 function App() {
   const { authUser, checkAuth, isCheckingAuth } = useAuthStore();
