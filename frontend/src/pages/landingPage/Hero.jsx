@@ -1,5 +1,6 @@
 import useGlitchCycle from "../../hooks/useGlitchyCycle.jsx";
-import CornerBracket from "./CornerBracket.jsx";
+import CornerBracket from "../../components/ui/CornerBracket.jsx";
+import ScrollHint from "../../components/ui/ScrollHint.jsx";
 
 function Hero() {
   const { display, isHard, isFinal, isGlitching } = useGlitchCycle(
@@ -78,6 +79,8 @@ function Hero() {
           View Problems →
         </button>
       </div>
+
+      <ScrollHint />
     </section>
   );
 }

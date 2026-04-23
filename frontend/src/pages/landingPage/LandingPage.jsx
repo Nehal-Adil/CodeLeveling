@@ -2,9 +2,9 @@ import React from "react";
 import Background from "../../components/ui/Background";
 import Navbar from "./Navbar";
 import Struggle from "./Struggle";
-import Hero from "../../components/ui/Hero";
-import ScrollHint from "../../components/ui/ScrollHint";
+import Hero from "./Hero";
 import Features from "./Features";
+import LearningPath from "./LearningPath";
 
 export default function LandingPage() {
   return (
@@ -18,9 +18,9 @@ export default function LandingPage() {
 
         <Hero />
 
-        <ScrollHint />
-
         <Struggle />
+
+        <LearningPath />
 
         <Features />
       </main>
