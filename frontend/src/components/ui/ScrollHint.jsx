@@ -1,7 +1,7 @@
 function ScrollHint() {
   return (
     <div className="relative z-10 flex flex-col items-center gap-2 pb-8 animate-bounce-slow">
-      <span className="font-mono text-[10px] tracking-[3px] uppercase text-cyan-500/40">
+      <span className="font-mono text-[10px] tracking-[3px] uppercase text-cyan-500/60">
         Level Up
       </span>
       <svg

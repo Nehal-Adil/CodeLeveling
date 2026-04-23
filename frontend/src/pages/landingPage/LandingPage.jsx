@@ -4,6 +4,7 @@ import Navbar from "./Navbar";
 import Struggle from "./Struggle";
 import Hero from "../../components/ui/Hero";
 import ScrollHint from "../../components/ui/ScrollHint";
+import Features from "./Features";
 
 export default function LandingPage() {
   return (
@@ -20,6 +21,8 @@ export default function LandingPage() {
         <ScrollHint />
 
         <Struggle />
+
+        <Features />
       </main>
     </>
   );
