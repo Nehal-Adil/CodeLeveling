@@ -5,6 +5,8 @@ import Struggle from "./Struggle";
 import Hero from "./Hero";
 import Features from "./Features";
 import LearningPath from "./LearningPath";
+import FAQ from "./FAQ";
+import Footer from "./Footer";
 
 export default function LandingPage() {
   return (
@@ -23,6 +25,10 @@ export default function LandingPage() {
         <LearningPath />
 
         <Features />
+
+        <FAQ />
+
+        <Footer />
       </main>
     </>
   );
