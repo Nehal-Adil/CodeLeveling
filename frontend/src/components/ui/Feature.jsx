@@ -1,8 +1,17 @@
 import React from "react";
+import { motion } from "motion/react";
+
+const childVariant = {
+  hidden: { opacity: 0, scale: 0.9 },
+  visible: { opacity: 1, scale: 1 },
+};
 
 function Feature({ featureTitle, featureDescription, featureImage }) {
   return (
-    <div className="group/card relative transition-all duration-300 ease-in-out hover:z-10 hover:scale-105">
+    <motion.div
+      variants={childVariant}
+      className="group/card relative transition-all duration-300 ease-in-out hover:z-10 hover:scale-105"
+    >
       <div className="card bg-base-100 w-80 shadow-sm transition-all duration-300 group-hover/list:opacity-50 hover:opacity-100! hover:shadow-2xl">
         <figure className="overflow-hidden">
           <img
@@ -12,7 +21,17 @@ function Feature({ featureTitle, featureDescription, featureImage }) {
           />
         </figure>
 
-        <div className="card-body items-start text-white">
+        <motion.div
+          className="card-body items-start text-white"
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.6 }}
+          transition={{ duration: 0.5 }}
+          variants={{
+            hidden: { opacity: 0, x: -50 },
+            visible: { opacity: 1, x: 0 },
+          }}
+        >
           <h2 className="card-title text-lg font-bold text-cyan-500">
             {featureTitle}
           </h2>
@@ -22,9 +41,9 @@ function Feature({ featureTitle, featureDescription, featureImage }) {
               Learn More
             </button>
           </div>
-        </div>
+        </motion.div>
       </div>
-    </div>
+    </motion.div>
   );
 }
 

@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import FAQItem from "../../components/ui/FAQItem";
+import { motion } from "motion/react";
 
 const FAQS = [
   {
@@ -58,7 +59,17 @@ function FAQ() {
         </div>
 
         {/* FAQ list */}
-        <div className="flex flex-col gap-3">
+        <motion.div
+          className="flex flex-col gap-3"
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.5 }}
+          transition={{ duration: 0.5 }}
+          variants={{
+            hidden: { opacity: 0, y: 100 },
+            visible: { opacity: 1, y: 0 },
+          }}
+        >
           {FAQS.map((faq, i) => (
             <FAQItem
               key={i}
@@ -68,7 +79,7 @@ function FAQ() {
               onToggle={() => toggleOpen(i)}
             />
           ))}
-        </div>
+        </motion.div>
 
         <div className="mt-12 text-center">
           <p className="font-mono text-xs text-slate-600">

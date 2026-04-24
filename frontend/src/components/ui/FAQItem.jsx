@@ -1,9 +1,10 @@
 import { ChevronUpIcon } from "lucide-react";
+import { motion } from "motion/react";
 import React from "react";
 
 function FAQItem({ faq, index, isOpen, onToggle }) {
   return (
-    <div
+    <motion.div
       className="relative border transition-all duration-300 rounded-sm overflow-hidden"
       style={{
         borderColor: isOpen ? "rgba(0,245,255,0.3)" : "rgba(0,245,255,0.08)",
@@ -51,7 +52,7 @@ function FAQItem({ faq, index, isOpen, onToggle }) {
           </p>
         </div>
       </div>
-    </div>
+    </motion.div>
   );
 }
 

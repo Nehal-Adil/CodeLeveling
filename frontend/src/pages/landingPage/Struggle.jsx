@@ -111,7 +111,17 @@ function Struggle() {
   return (
     <section className="min-h-screen w-full flex">
       {/* LEFT SIDE: STRUGGLE POINTS */}
-      <div className="flex flex-col w-full lg:w-1/2 h-full">
+      <motion.div
+        className="flex flex-col w-full lg:w-1/2 h-full"
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.5 }}
+        transition={{ duration: 0.5 }}
+        variants={{
+          hidden: { opacity: 0, x: -50 },
+          visible: { opacity: 1, x: 0 },
+        }}
+      >
         {/* Sticky header */}
         <div className="shrink-0 px-8 pt-10 pb-6 border-b border-cyan-500/10">
           <p className="font-mono text-xs tracking-[3px] text-cyan-500/40 uppercase mb-3">
@@ -182,16 +192,26 @@ function Struggle() {
             Every expert was a beginner once.
           </span>
         </h2>
-      </div>
+      </motion.div>
 
       {/* RIGHT SIDE */}
-      <div className="hidden lg:flex w-1/2 h-full items-center justify-center p-12 mt-20">
+      <motion.div
+        className="hidden lg:flex w-1/2 h-full items-center justify-center p-12 mt-20"
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.5 }}
+        transition={{ duration: 0.5 }}
+        variants={{
+          hidden: { opacity: 0, x: 100 },
+          visible: { opacity: 1, x: 0 },
+        }}
+      >
         <img
           src={image_6}
           alt="image1"
           className="w-full h-full object-cover"
         />
-      </div>
+      </motion.div>
 
       {/* Bottom fade */}
       {/* <div

@@ -7,12 +7,37 @@ import {
   features_4,
   features_5,
 } from "../../assets/assets";
+import { motion } from "motion/react";
+
+const container = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.2, // Time between each child
+      // delayChildren: 0.3, // Initial delay before first child starts
+    },
+  },
+};
 
 function Features() {
   return (
-    <section className="min-h-screen w-full flex flex-col items-center gap-5">
+    <section
+      id="features"
+      className="relative w-full flex flex-col items-center gap-5"
+    >
       {/* HEADING */}
-      <div className="my-10 flex flex-col items-center gap-4">
+      <motion.div
+        className="mt-10 flex flex-col items-center gap-4"
+        initial="hidden"
+        whileInView="visible"
+        transition={{ duration: 0.5 }}
+        viewport={{ once: true, amount: 1 }}
+        variants={{
+          hidden: { opacity: 0, y: -50 },
+          visible: { opacity: 1, y: 0 },
+        }}
+      >
         <h1 className="font-orbitron text-white font-bold text-5xl">
           Features
         </h1>
@@ -20,10 +45,16 @@ function Features() {
           Powerful tools designed to accelerate your DSA learning journey and
           prepare you for technical interviews.
         </p>
-      </div>
+      </motion.div>
 
       {/* FEATURES */}
-      <div className="group/list flex gap-6 p-10">
+      <motion.div
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.5 }}
+        variants={container}
+        className="group/list flex gap-6 p-10"
+      >
         <Feature
           featureTitle={"Personalized Problem Sets"}
           featureDescription={
@@ -52,7 +83,7 @@ function Features() {
           }
           featureImage={features_4}
         />
-      </div>
+      </motion.div>
     </section>
   );
 }

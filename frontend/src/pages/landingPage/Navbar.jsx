@@ -1,9 +1,16 @@
 import { MoonIcon, SunIcon } from "lucide-react";
 import React from "react";
+import Link from "../../components/Link";
 
-function Navbar() {
+function Navbar({ isTopOfPage, selectedPage, setSelectePage }) {
+  const navStyles = isTopOfPage
+    ? "bg-transparent py-6"
+    : "bg-black/60 backdrop-blur-md py-4 shadow-lg border-b border-cyan-500/20";
+
   return (
-    <nav className="relative z-10 flex items-center justify-between px-8 py-5 border-b-4 border-cyan-500/10">
+    <nav
+      className={`${navStyles} fixed top-0 w-full z-50 flex items-center justify-between px-8`}
+    >
       <div
         className="font-orbitron font-black text-xl tracking-widest text-cyan-400"
         style={{ textShadow: "0 0 20px rgba(0,245,255,0.35)" }}
@@ -11,12 +18,30 @@ function Navbar() {
         CODE<span className="text-amber-400">//</span>LEVELING
       </div>
 
-      <div className="flex items-center gap-4">
-        {/* <div className="hidden sm:flex items-center gap-2 text-[10px] tracking-widest text-cyan-500/60 uppercase">
-          <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse" />
-          Judge-0 Online
-        </div> */}
+      <div className="flex items-center gap-8 text-lg text-cyan-400 rounded-3xl px-6 py-2 bg-gray-800">
+        <Link
+          page="Home"
+          selectedPage={selectedPage}
+          setSelectedPage={setSelectePage}
+        />
+        <Link
+          page="Problems"
+          selectedPage={selectedPage}
+          setSelectedPage={setSelectePage}
+        />
+        <Link
+          page="Features"
+          selectedPage={selectedPage}
+          setSelectedPage={setSelectePage}
+        />
+        <Link
+          page="Contact Us"
+          selectedPage={selectedPage}
+          setSelectedPage={setSelectePage}
+        />
+      </div>
 
+      <div className="flex items-center gap-4">
         <label className="swap swap-rotate">
           {/* this hidden checkbox controls the state */}
           <input type="checkbox" />

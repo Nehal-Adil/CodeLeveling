@@ -1,6 +1,7 @@
 import useGlitchCycle from "../../hooks/useGlitchyCycle.jsx";
 import CornerBracket from "../../components/ui/CornerBracket.jsx";
 import ScrollHint from "../../components/ui/ScrollHint.jsx";
+import { motion } from "motion/react";
 
 function Hero() {
   const { display, isHard, isFinal, isGlitching } = useGlitchCycle(
@@ -21,7 +22,10 @@ function Hero() {
       : "0 0 24px rgba(0,245,255,0.45)";
 
   return (
-    <section className="relative z-10 flex flex-col items-center justify-center text-center px-6 py-20 min-h-100">
+    <section
+      id="home"
+      className="relative z-10 flex flex-col items-center justify-center text-center px-6 pt-36 min-h-full"
+    >
       <p className="font-mono text-xs tracking-[4px] text-cyan-500/50 uppercase mb-6">
         // System Initialized &nbsp;·&nbsp;{" "}
         <span className="text-amber-400/70">Runtime Active</span>
@@ -34,7 +38,7 @@ function Hero() {
       </h1>
 
       {/* DSA glitch box */}
-      <div className="relative flex items-center gap-3 border border-cyan-500/20 bg-cyan-500/3 px-8 py-4 my-5 w-[500px]">
+      <div className="relative flex items-center gap-3 border border-cyan-500/20 bg-cyan-500/3 px-8 py-4 my-5 w-125">
         {/* Corner brackets */}
         <CornerBracket className="absolute -top-[3px] -left-[3px]" />
         <CornerBracket className="absolute -top-[3px] -right-[3px] rotate-90" />
@@ -45,7 +49,7 @@ function Hero() {
           DSA is&nbsp;
         </span>
         <span
-          className={`font-orbitron font-black text-2xl md:text-3xl tracking-widest min-w-[200px] text-left transition-colors duration-150 ${wordColor}`}
+          className={`font-orbitron font-black text-2xl md:text-3xl tracking-widest min-w-50 text-left transition-colors duration-150 ${wordColor}`}
           style={{ textShadow: wordGlow }}
         >
           {display}
@@ -60,7 +64,16 @@ function Hero() {
       </p>
 
       {/* CTAs */}
-      <div className="flex items-center gap-5 flex-wrap justify-center">
+      <motion.div
+        className="flex items-center gap-5 flex-wrap justify-center mb-10"
+        initial="hidden"
+        whileInView="visible"
+        transition={{ duration: 0.5 }}
+        variants={{
+          hidden: { opacity: 0, y: -50 },
+          visible: { opacity: 1, y: 0 },
+        }}
+      >
         <button
           className="font-mono text-sm font-bold tracking-widest uppercase text-[#080d1a] bg-cyan-400 px-8 py-3 transition-all duration-200 hover:bg-cyan-300 cursor-crosshair"
           style={{
@@ -78,7 +91,7 @@ function Hero() {
         <button className="font-mono text-sm tracking-widest uppercase text-slate-400 border border-slate-500/30 px-6 py-3 hover:text-slate-100 hover:border-slate-400/50 transition-all duration-200 cursor-crosshair">
           View Problems →
         </button>
-      </div>
+      </motion.div>
 
       <ScrollHint />
     </section>
