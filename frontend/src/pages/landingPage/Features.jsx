@@ -22,10 +22,7 @@ const container = {
 
 function Features() {
   return (
-    <section
-      id="features"
-      className="relative w-full flex flex-col items-center gap-5"
-    >
+    <section className="relative w-full flex flex-col items-center gap-5">
       {/* HEADING */}
       <motion.div
         className="mt-10 flex flex-col items-center gap-4"

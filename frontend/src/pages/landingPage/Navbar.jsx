@@ -1,8 +1,17 @@
 import { MoonIcon, SunIcon } from "lucide-react";
 import React from "react";
-import Link from "../../components/Link";
+import { NavLink, useNavigate } from "react-router-dom";
 
 function Navbar({ isTopOfPage, selectedPage, setSelectePage }) {
+  const navigate = useNavigate();
+
+  const NAV_LINKS = [
+    { name: "Home", path: "/" },
+    { name: "Problems", path: "/problems" },
+    { name: "Features", path: "/#features" },
+    { name: "Contact Us", path: "/contactus" },
+  ];
+
   const navStyles = isTopOfPage
     ? "bg-transparent py-6"
     : "bg-black/60 backdrop-blur-md py-4 shadow-lg border-b border-cyan-500/20";
@@ -15,30 +24,24 @@ function Navbar({ isTopOfPage, selectedPage, setSelectePage }) {
         className="font-orbitron font-black text-xl tracking-widest text-cyan-400"
         style={{ textShadow: "0 0 20px rgba(0,245,255,0.35)" }}
       >
-        CODE<span className="text-amber-400">//</span>LEVELING
+        <a href="#home" onClick={() => navigate("/")}>
+          CODE<span className="text-amber-400">//</span>LEVELING
+        </a>
       </div>
 
       <div className="flex items-center gap-8 text-lg text-cyan-400 rounded-3xl px-6 py-2 bg-gray-800">
-        <Link
-          page="Home"
-          selectedPage={selectedPage}
-          setSelectedPage={setSelectePage}
-        />
-        <Link
-          page="Problems"
-          selectedPage={selectedPage}
-          setSelectedPage={setSelectePage}
-        />
-        <Link
-          page="Features"
-          selectedPage={selectedPage}
-          setSelectedPage={setSelectePage}
-        />
-        <Link
-          page="Contact Us"
-          selectedPage={selectedPage}
-          setSelectedPage={setSelectePage}
-        />
+        {NAV_LINKS.map((link) => (
+          <NavLink
+            key={link.name}
+            to={link.path}
+            end={link.name === "Home"}
+            className={({ isActive }) =>
+              `transition duration-300 hover:text-cyan-300 ${isActive ? "text-cyan-300" : "text-cyan-400"}`
+            }
+          >
+            {link.name}
+          </NavLink>
+        ))}
       </div>
 
       <div className="flex items-center gap-4">
@@ -59,6 +62,7 @@ function Navbar({ isTopOfPage, selectedPage, setSelectePage }) {
             (e.currentTarget.style.boxShadow = "0 0 16px rgba(0,245,255,0.15)")
           }
           onMouseLeave={(e) => (e.currentTarget.style.boxShadow = "none")}
+          onClick={() => navigate("/login")}
         >
           {/* Corner accents */}
           <span className="absolute top-[-2px] left-[-2px] w-2 h-2 border-t border-l border-cyan-400" />

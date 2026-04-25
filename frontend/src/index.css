@@ -4,26 +4,6 @@
 @plugin "daisyui";
 
 @theme {
-  --color-gray-20: #f8f4eb;
-  --color-gray-50: #efe6e6;
-  --color-gray-100: #dfcccc;
-  --color-gray-500: #5e0000;
-
-  /* --color-gray-red: #5e0000; */
-
-  --color-primary-100: #0a0f1e;
-  --color-primary-300: #ffa6ae;
-  --color-primary-500: #ff6b66;
-
-  --color-secondary-400: #00f5ff;
-  --color-secondary-500: #ffc132;
-
-  --color-ember-300: #ffb800;
-
-  /* --background-image-cyan-grid:
-    linear-gradient(rgba(0, 245, 255, 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0, 245, 255, 0.035) 1px, transparent 1px); */
-
   --font-dm-sans: "DM Sans", sans-serif;
   --font-jetbrains-mono: "JetBrains Mono", monospace;
   --font-orbitron: "Orbitron", sans-serif;

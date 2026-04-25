@@ -1,46 +1,135 @@
 import React from "react";
+import { logo_1, instagram, facebook, x, linkedin } from "../../assets/assets";
+import {
+  CodeXml,
+  Contact,
+  ExternalLink,
+  HomeIcon,
+  Link,
+  Link2Icon,
+  NotebookPen,
+  Users2,
+} from "lucide-react";
+import { useNavigate } from "react-router-dom";
 
 function Footer() {
+  const navigate = useNavigate();
+
+  const iconStyles =
+    "border-cyan-300 border-2 h-10 w-10 rounded-full border bg-transparent text-white p-1.5 hover:border-white";
+
+  const hrStyles = "mx-auto my-4 h-2 w-[90%] text-center text-gray-400";
+
   return (
-    <footer className="footer sm:footer-horizontal bg-base-200 text-base-content p-10">
-      <aside>
-        <svg
-          width="50"
-          height="50"
-          viewBox="0 0 24 24"
-          xmlns="http://www.w3.org/2000/svg"
-          fillRule="evenodd"
-          clipRule="evenodd"
-          className="fill-current"
-        >
-          <path d="M22.672 15.226l-2.432.811.841 2.515c.33 1.019-.209 2.127-1.23 2.456-1.15.325-2.148-.321-2.463-1.226l-.84-2.518-5.013 1.677.84 2.517c.391 1.203-.434 2.542-1.831 2.542-.88 0-1.601-.564-1.86-1.314l-.842-2.516-2.431.809c-1.135.328-2.145-.317-2.463-1.229-.329-1.018.211-2.127 1.231-2.456l2.432-.809-1.621-4.823-2.432.808c-1.355.384-2.558-.59-2.558-1.839 0-.817.509-1.582 1.327-1.846l2.433-.809-.842-2.515c-.33-1.02.211-2.129 1.232-2.458 1.02-.329 2.13.209 2.461 1.229l.842 2.515 5.011-1.677-.839-2.517c-.403-1.238.484-2.553 1.843-2.553.819 0 1.585.509 1.85 1.326l.841 2.517 2.431-.81c1.02-.33 2.131.211 2.461 1.229.332 1.018-.21 2.126-1.23 2.456l-2.433.809 1.622 4.823 2.433-.809c1.242-.401 2.557.484 2.557 1.838 0 .819-.51 1.583-1.328 1.847m-8.992-6.428l-5.01 1.675 1.619 4.828 5.011-1.674-1.62-4.829z"></path>
-        </svg>
-        <p>
-          ACME Industries Ltd.
-          <br />
-          Providing reliable tech since 1992
-        </p>
-      </aside>
-      <nav>
-        <h6 className="footer-title">Services</h6>
-        <a className="link link-hover">Branding</a>
-        <a className="link link-hover">Design</a>
-        <a className="link link-hover">Marketing</a>
-        <a className="link link-hover">Advertisement</a>
-      </nav>
-      <nav>
-        <h6 className="footer-title">Company</h6>
-        <a className="link link-hover">About us</a>
-        <a className="link link-hover">Contact</a>
-        <a className="link link-hover">Jobs</a>
-        <a className="link link-hover">Press kit</a>
-      </nav>
-      <nav>
-        <h6 className="footer-title">Legal</h6>
-        <a className="link link-hover">Terms of use</a>
-        <a className="link link-hover">Privacy policy</a>
-        <a className="link link-hover">Cookie policy</a>
-      </nav>
+    <footer className="bg-black/30 space-y-6 py-4">
+      <div className="">
+        {/* LOGO + LINKS */}
+        <div className="flex flex-col items-center justify-center gap-6 px-12 md:flex-row md:justify-between">
+          <div className="flex items-center">
+            <img
+              alt="logo"
+              src={logo_1}
+              className="w-56 bg-black/60 backdrop-blur-md hover:rotate-6 transition-all duration-200 rounded-full"
+            />
+            <div className="ml-6">
+              <h1
+                className="font-orbitron font-black text-2xl tracking-widest text-cyan-400"
+                style={{ textShadow: "0 0 20px rgba(0,245,255,0.35)" }}
+              >
+                CODE<span className="text-amber-400">//</span>LEVELING
+              </h1>
+              <p className="font-jetbrains-mono text-md text-slate-100 w-[440px]">
+                Level up you coding skills with Code Leveling. Master the art of
+                algorithmic thinking and build your coding confidence.
+              </p>
+            </div>
+          </div>
+
+          <div className="mb-6 flex gap-4 pr-8">
+            <img src={instagram} alt="" className={`${iconStyles}`} />
+            <img src={facebook} alt="" className={`${iconStyles}`} />
+            <img src={x} alt="" className={`${iconStyles}`} />
+            <img src={linkedin} alt="" className={`${iconStyles}`} />
+          </div>
+        </div>
+
+        <hr className={`${hrStyles}`} />
+
+        {/* NEWSLETTER */}
+        <div className="flex items-center w-[90%] mx-auto justify-between">
+          <div className="flex flex-col items-center space-y-2.5 text-white md:items-start md:space-y-4">
+            <h2 className="font-dm-sans text-lg capitalize">
+              Get the latest news and updates
+            </h2>
+            <h1 className="font-orbitron text-2xl font-bold uppercase">
+              stay updated
+            </h1>
+            <input
+              type="email"
+              placeholder="Enter your email"
+              className="bg-gray-700 rounded-lg px-4 py-2 focus:outline-1 focus:outline-cyan-400"
+            />
+
+            <button className="bg-cyan-500 rounded-md px-10 py-2 font-semibold hover:bg-cyan-600 hover:text-white hover:shadow-xl">
+              Subscribe
+            </button>
+          </div>
+          <div className="flex flex-col items-start justify-center gap-4 text-white mr-10">
+            <h2 className="font-jetbrains-mono text-xl underline underline-offset-2 decoration-1">
+              Quick Links
+            </h2>
+            <div className="flex flex-col space-y-2.5">
+              <a
+                href="#home"
+                className="flex gap-2 hover:text-cyan-400"
+                onClick={() => navigate("/")}
+              >
+                <HomeIcon size={24} />
+                <span>Home</span>
+              </a>
+              <button className="flex gap-2 hover:text-cyan-400">
+                <CodeXml size={24} />
+                <span>Problems</span>
+              </button>
+              <button
+                className="flex gap-2 hover:text-cyan-400"
+                onClick={() => navigate("/login")}
+              >
+                <Users2 size={24} />
+                <span>Login</span>
+              </button>
+              <button
+                className="flex gap-2 hover:text-cyan-400"
+                onClick={() => navigate("/contactus")}
+              >
+                <Contact size={24} />
+                <span>Contact Us</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <hr className={`${hrStyles}`} />
+
+        {/* CONTACT US */}
+        <div className="flex gap-8 text-white w-[90%] mx-auto">
+          <p className="">© Code Leveling All Rights Reserved.</p>
+          <h4 className="group flex hover:text-cyan-400/70 uppercase cursor-pointer">
+            <span>terms and conditions</span>
+            <ExternalLink
+              size={20}
+              className="opacity-0 group-hover:opacity-100 transition-opacity duration-200"
+            />
+          </h4>
+          <h4 className="group flex hover:text-cyan-400/60 uppercase cursor-pointer">
+            <span>privacy policy</span>
+            <ExternalLink
+              size={20}
+              className="opacity-0 group-hover:opacity-100 transition-opacity duration-200"
+            />
+          </h4>
+        </div>
+      </div>
     </footer>
   );
 }

@@ -2,8 +2,11 @@ import useGlitchCycle from "../../hooks/useGlitchyCycle.jsx";
 import CornerBracket from "../../components/ui/CornerBracket.jsx";
 import ScrollHint from "../../components/ui/ScrollHint.jsx";
 import { motion } from "motion/react";
+import { useNavigate } from "react-router-dom";
 
 function Hero() {
+  const navigate = useNavigate();
+
   const { display, isHard, isFinal, isGlitching } = useGlitchCycle(
     ["HARD", "INTERESTING"],
     2500,
@@ -84,11 +87,15 @@ function Hero() {
             (e.currentTarget.style.boxShadow = "0 0 32px rgba(0,245,255,0.4)")
           }
           onMouseLeave={(e) => (e.currentTarget.style.boxShadow = "none")}
+          onClick={() => navigate("/login")}
         >
           Start Solving
         </button>
 
-        <button className="font-mono text-sm tracking-widest uppercase text-slate-400 border border-slate-500/30 px-6 py-3 hover:text-slate-100 hover:border-slate-400/50 transition-all duration-200 cursor-crosshair">
+        <button
+          className="font-mono text-sm tracking-widest uppercase text-slate-400 border border-slate-500/30 px-6 py-3 hover:text-slate-100 hover:border-slate-400/50 transition-all duration-200 cursor-crosshair"
+          onClick={() => navigate("/problems")}
+        >
           View Problems →
         </button>
       </motion.div>
