@@ -7,7 +7,7 @@ function Navbar({ isTopOfPage, selectedPage, setSelectePage }) {
 
   const NAV_LINKS = [
     { name: "Home", path: "/" },
-    { name: "Problems", path: "/problems" },
+    { name: "Problems", path: "/home" },
     { name: "Features", path: "/#features" },
     { name: "Contact Us", path: "/contactus" },
   ];

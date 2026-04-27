@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import FAQItem from "../../components/ui/FAQItem";
 import { motion } from "motion/react";
+import { useNavigate } from "react-router-dom";
 
 const FAQS = [
   {
@@ -30,6 +31,8 @@ const FAQS = [
 ];
 
 function FAQ() {
+  const navigate = useNavigate();
+
   const [openIndex, setOpenIndex] = useState(false);
 
   const toggleOpen = (index) =>
@@ -82,10 +85,13 @@ function FAQ() {
         </motion.div>
 
         <div className="mt-12 text-center">
-          <p className="font-mono text-xs text-slate-600">
+          <p className="font-mono text-xs text-slate-500">
             Still have questions?{" "}
-            <button className="text-cyan-500/70 hover:text-cyan-400 transition-colors duration-200 underline underline-offset-4">
-              Open an issue on GitHub
+            <button
+              className="text-cyan-500/70 hover:text-cyan-400 transition-colors duration-200 underline underline-offset-4"
+              onClick={() => navigate("/contactus")}
+            >
+              Contact Us
             </button>
           </p>
         </div>
