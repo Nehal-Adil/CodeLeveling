@@ -189,44 +189,25 @@ function Sidebar({
       {/* User strip */}
       {authUser && (
         <div
+          className="flex items-center gap-2 px-4 py-3"
           style={{
-            padding: "12px 16px",
             borderTop: "1px solid rgba(0,245,255,0.08)",
-            display: "flex",
-            alignItems: "center",
-            gap: 8,
           }}
         >
           <div
+            className="w-7 h-7 rounded-full flex items-center justify-center shrink-0"
             style={{
-              width: 28,
-              height: 28,
-              borderRadius: "50%",
               background: "rgba(0,245,255,0.1)",
               border: "1px solid rgba(0,245,255,0.25)",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              flexShrink: 0,
             }}
           >
             <User size={12} color="rgba(0,245,255,0.7)" />
           </div>
           <div>
-            <div
-              className="jbm"
-              style={{ fontSize: 10, color: "#e8f4ff", letterSpacing: 1 }}
-            >
+            <div className="jbm text-xs text-slate-200 tracking-[1px]">
               {authUser.name || authUser.email?.split("@")[0]}
             </div>
-            <div
-              className="jbm"
-              style={{
-                fontSize: 8,
-                color: "rgba(0,245,255,0.35)",
-                letterSpacing: 1,
-              }}
-            >
+            <div className="jbm text-[9px] text-slate-500 tracking-[1px]">
               {authUser.role?.toLowerCase()}
             </div>
           </div>
