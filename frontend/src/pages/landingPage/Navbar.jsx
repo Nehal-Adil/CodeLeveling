@@ -2,7 +2,7 @@ import { MoonIcon, SunIcon } from "lucide-react";
 import React from "react";
 import { NavLink, useNavigate } from "react-router-dom";
 
-function Navbar({ isTopOfPage, selectedPage, setSelectePage }) {
+function Navbar({ isTopOfPage }) {
   const navigate = useNavigate();
 
   const NAV_LINKS = [

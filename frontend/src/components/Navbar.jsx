@@ -1,29 +1,58 @@
 import React from "react";
 import { User, Code, LogOut } from "lucide-react";
 import { useAuthStore } from "../store/useAuthStore";
-import { Link } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 import { LogoutButton } from "./index";
+import { logo_1 } from "../assets/assets";
 
 function Navbar() {
   const { authUser } = useAuthStore();
+
+  const NAV_LINKS = [
+    { name: "Home", path: "/" },
+    { name: "Problems", path: "/home" },
+    { name: "Features", path: "/#features" },
+    { name: "Contact Us", path: "/contactus" },
+  ];
 
   console.log("AUTH_USER: ", authUser);
 
   return (
     <nav className="sticky top-0 z-50 w-full py-5">
-      <div className="flex w-full justify-between mx-auto max-w-4xl bg-black/15 shadow-lg shadow-neutral-600/5 backdrop-blur-lg border border-gray-200/10 p-4 rounded-2xl">
-        {/* Logo Section */}
-        <Link to="/" className="flex items-center gap-3 cursor-pointer">
-          <img
-            src="/logo.svg"
-            className="h-18 w-18 bg-primary/20 text-primary border-none px-2 py-2 rounded-full"
-          />
-          <span className="text-lg md:text-2xl font-bold tracking-tight text-white hidden md:block">
-            Code Leveling
-          </span>
-        </Link>
+      <div className="flex w-full justify-between max-w-[90%] mx-auto bg-black/15 shadow-lg shadow-neutral-600/5 backdrop-blur-lg border border-gray-200/10 p-4 rounded-2xl">
+        {/* LOGO */}
+        <div
+          className="font-orbitron font-black text-xl tracking-widest text-cyan-400"
+          style={{ textShadow: "0 0 20px rgba(0,245,255,0.35)" }}
+        >
+          <Link to="/problems" className="flex items-center">
+            <img
+              src={logo_1}
+              className="w-20 h-16 rounded-full bg-black/30 backdrop-blur-md"
+            />
+            {/* <h1 className="ml-2">
+              CODE<span className="text-amber-400">//</span>LEVELING
+            </h1> */}
+          </Link>
+        </div>
 
-        {/* User Profile and Dropdown */}
+        {/* NAV LINKS */}
+        <div className="flex items-center gap-8 text-lg text-cyan-400 rounded-3xl px-6 py-2 bg-gray-800">
+          {NAV_LINKS.map((link) => (
+            <NavLink
+              key={link.name}
+              to={link.path}
+              end={link.name === "Home"}
+              className={({ isActive }) =>
+                `transition duration-300 hover:text-cyan-300 ${isActive ? "text-cyan-300" : "text-cyan-400"}`
+              }
+            >
+              {link.name}
+            </NavLink>
+          ))}
+        </div>
+
+        {/* USER PROFILE */}
         <div className="flex items-center gap-8">
           <div className="dropdown dropdown-end">
             <label
