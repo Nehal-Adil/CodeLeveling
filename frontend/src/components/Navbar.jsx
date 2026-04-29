@@ -37,7 +37,7 @@ function Navbar() {
         </div>
 
         {/* NAV LINKS */}
-        <div className="flex items-center gap-6 px-5 bg-[rgba(0,245,255,0.04)] rounded-2xl">
+        <div className="flex items-center gap-6 px-6 text-lg bg-[rgba(0,245,255,0.04)] rounded-2xl">
           {NAV_LINKS.map((link) => (
             <NavLink
               key={link.name}
@@ -60,7 +60,7 @@ function Navbar() {
               tabIndex={0}
               className="btn btn-ghost btn-circle avatar border border-cyan-400/20 hover:border-cyan-400/60 transition-all duration-300 bg-cyan-400/5 shadow-[0_0_15px_rgba(0,245,255,0.1)]"
             >
-              <div className="w-10 rounded-full p-[2px] bg-gradient-to-tr from-cyan-400 to-amber-400">
+              <div className="w-10 rounded-full p-0.5 bg-linear-to-tr from-cyan-400 to-amber-400">
                 <img
                   src={
                     authUser?.image ||
