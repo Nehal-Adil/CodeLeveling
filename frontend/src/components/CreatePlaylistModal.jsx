@@ -1,6 +1,7 @@
 import React from "react";
 import { useForm } from "react-hook-form";
 import { X } from "lucide-react";
+import { motion } from "motion/react";
 
 function CreatePlaylistModal({ isOpen, onClose, onSubmit }) {
   const {
@@ -19,59 +20,89 @@ function CreatePlaylistModal({ isOpen, onClose, onSubmit }) {
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-      <div className="bg-base-100 rounded-lg shadow-xl w-full max-w-md">
-        <div className="flex justify-between items-center p-4 border-b border-base-300">
-          <h3 className="text-xl font-bold">Create New Playlist</h3>
-          <button onClick={onClose} className="btn btn-ghost btn-sm btn-circle">
-            <X className="w-5 h-5" />
+    <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-10 p-4">
+      <motion.div
+        initial={{ opacity: 0, scale: 0.9, y: 20 }}
+        animate={{ opacity: 1, scale: 1, y: 0 }}
+        className="bg-[#0D1424] border border-cyan-400/30 w-full max-w-md shadow-[0_0_50px_rgba(0,0,0,0.5)] relative overflow-hidden"
+      >
+        {/* Decorative Top Bar */}
+        <div className="h-1 w-full bg-linear-to-r from-transparent via-cyan-400 to-transparent" />
+
+        {/* Header */}
+        <div className="flex justify-between items-center p-5 border-b border-cyan-400/10 bg-cyan-400/5">
+          <div>
+            <h3 className="text-white orf text-lg tracking-wider uppercase">
+              Create New <span className="text-cyan-400">Playlist</span>
+            </h3>
+            <p className="text-[9px] jbm text-cyan-400/40 uppercase tracking-[2px]">
+              System // Object // Creator
+            </p>
+          </div>
+          <button
+            onClick={onClose}
+            className="text-cyan-400/50 hover:text-poppy hover:rotate-90 transition-all duration-300"
+          >
+            <X className="w-6 h-6" />
           </button>
         </div>
 
         <form
           onSubmit={handleSubmit(handleFormSubmit)}
-          className="p-6 space-y-4"
+          className="p-8 space-y-6 jbm"
         >
-          <div className="form-control">
-            <label className="label">
-              <span className="label-text font-medium">Playlist Name</span>
+          {/* Playlist Name Input */}
+          <div className="space-y-2">
+            <label className="text-[10px] uppercase tracking-[2px] text-cyan-400/60 block">
+              Playlist Name _
             </label>
             <input
               type="text"
-              className="input input-bordered w-full"
-              placeholder="Enter playlist name"
+              className="cp-input w-full px-4 py-3 focus:bg-cyan-400/5"
+              placeholder="e.g., Dynamic Programming Mastery"
               {...register("name", { required: "Playlist name is required" })}
             />
             {errors.name && (
-              <label className="label">
-                <span className="label-text-alt text-error">
-                  {errors.name.message}
-                </span>
-              </label>
+              <p className="text-[10px] text-poppy mt-1 flex items-center gap-1 uppercase">
+                <span className="animate-pulse">●</span> {errors.name.message}
+              </p>
             )}
           </div>
 
-          <div className="form-control">
-            <label className="label">
-              <span className="label-text font-medium">Description</span>
+          {/* Description Area */}
+          <div className="space-y-2">
+            <label className="text-[10px] uppercase tracking-[2px] text-cyan-400/60 block">
+              Description _
             </label>
             <textarea
-              className="textarea textarea-bordered h-24"
-              placeholder="Enter playlist description"
+              className="cp-input w-full h-28 px-4 py-3 resize-none focus:bg-cyan-400/5 cp-scroll"
+              placeholder="Enter playlist description..."
               {...register("description")}
             />
           </div>
 
-          <div className="flex justify-end gap-2 mt-6">
-            <button type="button" onClick={onClose} className="btn btn-ghost">
-              Cancel
+          {/* Action Buttons */}
+          <div className="flex justify-end gap-4 mt-8 pt-4 border-t border-cyan-400/5">
+            <button
+              type="button"
+              onClick={onClose}
+              className="cp-btn text-slate-500 hover:text-white px-4 py-2"
+            >
+              [ Cancel ]
             </button>
-            <button type="submit" className="btn btn-primary">
-              Create Playlist
+
+            <button
+              type="submit"
+              className="cp-btn bg-cyan-400/10 border border-cyan-400/40 text-cyan-400 px-6 py-2 hover:bg-cyan-400 hover:text-black shadow-[0_0_15px_rgba(0,245,255,0.1)] transition-all active:scale-95"
+            >
+              CREATE PLAYLIST
             </button>
           </div>
         </form>
-      </div>
+
+        {/* Corner Accents */}
+        <div className="absolute bottom-0 right-0 w-8 h-8 border-r-2 border-b-2 border-cyan-400/20 m-1 pointer-events-none" />
+      </motion.div>
     </div>
   );
 }

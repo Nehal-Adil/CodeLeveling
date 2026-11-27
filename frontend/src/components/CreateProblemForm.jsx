@@ -584,228 +584,218 @@ function CreateProblemForm() {
   };
 
   return (
-    <div className="container mx-auto py-8 px-4 max-w-7xl">
-      <div className="card bg-base-100 shadow-xl">
-        <div className="card-body p-6 md:p-8">
-          <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 md:mb-8 pb-4 border-b">
-            <h2 className="card-title text-2xl md:text-3xl flex items-center gap-3">
-              <FileText className="w-6 h-6 md:w-8 md:h-8 text-primary" />
-              Create Problem
-            </h2>
+    <div className="container mx-auto py-8 px-4 max-w-7xl jbm">
+      <div className="bg-[#0D1424] border border-cyan-400/20 relative overflow-hidden">
+        <div className="h-1 w-full bg-linear-to-r from-transparent via-cyan-400 to-transparent opacity-50" />
 
-            <div className="flex flex-col md:flex-row gap-3 mt-4 md:mt-0">
-              <div className="join">
+        <div className="p-6 md:p-10">
+          {/* HEADER SECTION */}
+          <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-10 pb-6 border-b border-cyan-400/10">
+            <div>
+              <h2 className="orf text-2xl md:text-3xl text-white flex items-center gap-4">
+                <FileText className="w-8 h-8 text-cyan-400 shadow-[0_0_10px_rgba(0,245,255,0.3)]" />
+                CREATE // <span className="text-cyan-400">PROBLEM</span>
+              </h2>
+              <p className="text-[10px] uppercase tracking-[3px] text-cyan-400/40 mt-2">
+                Database // Entry // Node_404
+              </p>
+            </div>
+
+            <div className="flex flex-wrap gap-4 mt-6 md:mt-0">
+              <div className="flex bg-black/40 border border-cyan-400/20 p-1">
                 <button
                   type="button"
-                  className={`btn join-item ${
-                    sampleType === "DP" ? "btn-active" : ""
+                  className={`px-4 py-2 text-[10px] uppercase tracking-wider transition-all ${
+                    sampleType === "DP"
+                      ? "bg-cyan-400 text-black"
+                      : "text-cyan-400/60 hover:text-cyan-400"
                   }`}
-                  onClick={() => setSampleType("array")}
+                  onClick={() => setSampleType("DP")}
                 >
-                  DP Problem
+                  DP_TEMPLATE
                 </button>
                 <button
                   type="button"
-                  className={`btn join-item ${
-                    sampleType === "string" ? "btn-active" : ""
+                  className={`px-4 py-2 text-[10px] uppercase tracking-wider transition-all ${
+                    sampleType === "string"
+                      ? "bg-cyan-400 text-black"
+                      : "text-cyan-400/60 hover:text-cyan-400"
                   }`}
                   onClick={() => setSampleType("string")}
                 >
-                  String Problem
+                  STRING_TEMPLATE
                 </button>
               </div>
+
               <button
                 type="button"
-                className="btn btn-secondary gap-2"
+                className="cp-btn bg-amber-400/10 border border-amber-400/40 text-amber-400 px-4 py-2 hover:bg-amber-400 hover:text-black flex items-center gap-2"
                 onClick={loadSampleData}
               >
                 <Download className="w-4 h-4" />
-                Load Sample
+                LOAD_SAMPLES
               </button>
             </div>
           </div>
 
-          <form onSubmit={handleSubmit(onSubmit)} className="space-y-8">
+          <form onSubmit={handleSubmit(onSubmit)} className="space-y-12">
             {/* Basic Information */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div className="form-control md:col-span-2">
-                <label className="label">
-                  <span className="label-text text-base md:text-lg font-semibold">
-                    Title
-                  </span>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+              <div className="md:col-span-2 space-y-2">
+                <label className="text-[11px] uppercase tracking-[2px] text-cyan-400/60 flex items-center gap-2">
+                  <span className="w-2 h-2 bg-cyan-400"></span> Title Header _
                 </label>
                 <input
                   type="text"
-                  className="input input-bordered w-full text-base md:text-lg"
+                  className="cp-input w-full px-5 py-4 text-lg"
+                  placeholder="E.g. Bit Manipulation Protocol"
                   {...register("title")}
-                  placeholder="Enter problem title"
                 />
-                {errors.title && (
-                  <label className="label">
-                    <span className="label-text-alt text-error">
-                      {errors.title.message}
-                    </span>
-                  </label>
-                )}
               </div>
 
-              <div className="form-control md:col-span-2">
-                <label className="label">
-                  <span className="label-text text-base md:text-lg font-semibold">
-                    Description
-                  </span>
+              <div className="md:col-span-2 space-y-2">
+                <label className="text-[11px] uppercase tracking-[2px] text-cyan-400/60">
+                  Description Body _
                 </label>
                 <textarea
-                  className="textarea textarea-bordered min-h-32 w-full text-base md:text-lg p-4 resize-y"
+                  className="cp-input w-full min-h-40 px-5 py-4 resize-y cp-scroll"
+                  placeholder="Define problem constraints and objectives..."
                   {...register("description")}
-                  placeholder="Enter problem description"
                 />
-                {errors.description && (
-                  <label className="label">
-                    <span className="label-text-alt text-error">
-                      {errors.description.message}
-                    </span>
-                  </label>
-                )}
               </div>
 
-              <div className="form-control">
-                <label className="label">
-                  <span className="label-text text-base md:text-lg font-semibold">
-                    Difficulty
-                  </span>
+              <div className="space-y-2">
+                <label className="text-[11px] uppercase tracking-[2px] text-cyan-400/60">
+                  Difficulty Rating _
                 </label>
                 <select
-                  className="select select-bordered w-full text-base md:text-lg"
+                  className="cp-input w-full px-5 py-4 appearance-none cursor-pointer"
                   {...register("difficulty")}
                 >
-                  <option value="EASY">Easy</option>
-                  <option value="MEDIUM">Medium</option>
-                  <option value="HARD">Hard</option>
+                  <option value="EASY">EASY [LVL_01]</option>
+                  <option value="MEDIUM">MEDIUM [LVL_02]</option>
+                  <option value="HARD">HARD [LVL_03]</option>
                 </select>
-                {errors.difficulty && (
-                  <label className="label">
-                    <span className="label-text-alt text-error">
-                      {errors.difficulty.message}
-                    </span>
-                  </label>
-                )}
               </div>
             </div>
 
             {/* Tags */}
-            <div className="card bg-base-200 p-4 md:p-6 shadow-md">
-              <div className="flex items-center justify-between mb-4">
-                <h3 className="text-lg md:text-xl font-semibold flex items-center gap-2">
-                  <BookOpen className="w-5 h-5" />
-                  Tags
+            <div className="bg-black/20 border border-cyan-400/10 p-6 relative">
+              <div className="flex items-center justify-between mb-6">
+                <h3 className="text-sm uppercase tracking-[4px] text-white flex items-center gap-3">
+                  <BookOpen className="w-4 h-4 text-cyan-400" />
+                  Categorization // Tags
                 </h3>
                 <button
                   type="button"
-                  className="btn btn-primary btn-sm"
+                  className="text-[10px] border border-cyan-400/40 px-3 py-1 text-cyan-400 hover:bg-cyan-400 hover:text-black transition-all"
                   onClick={() => appendTag("")}
                 >
-                  <Plus className="w-4 h-4 mr-1" /> Add Tag
+                  + ADD_FIELD
                 </button>
               </div>
+
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                 {tagFields.map((field, index) => (
-                  <div key={field.id} className="flex gap-2 items-center">
+                  <div key={field.id} className="group flex gap-0">
+                    <div className="bg-cyan-400/10 border border-cyan-400/20 px-3 flex items-center text-[10px] text-cyan-400/50">
+                      {index + 1}
+                    </div>
                     <input
                       type="text"
-                      className="input input-bordered flex-1"
+                      className="cp-input flex-1 border-l-0!"
                       {...register(`tags.${index}`)}
-                      placeholder="Enter tag"
+                      placeholder="Tag name"
                     />
                     <button
                       type="button"
-                      className="btn btn-ghost btn-square btn-sm"
+                      className="bg-poppy/10 border border-poppy/20 px-3 hover:bg-poppy hover:text-white transition-all"
                       onClick={() => removeTag(index)}
                       disabled={tagFields.length === 1}
                     >
-                      <Trash2 className="w-4 h-4 text-error" />
+                      <Trash2 className="w-3 h-3" />
                     </button>
                   </div>
                 ))}
               </div>
-              {errors.tags && (
-                <div className="mt-2">
-                  <span className="text-error text-sm">
-                    {errors.tags.message}
-                  </span>
-                </div>
-              )}
             </div>
 
             {/* Test Cases */}
-            <div className="card bg-base-200 p-4 md:p-6 shadow-md">
-              <div className="flex items-center justify-between mb-6">
-                <h3 className="text-lg md:text-xl font-semibold flex items-center gap-2">
-                  <CheckCircle2 className="w-5 h-5" />
-                  Test Cases
+            <div className="bg-black/20 border border-cyan-400/10 p-6 md:p-8 relative">
+              {/* Section Header */}
+              <div className="flex items-center justify-between mb-8 pb-4 border-b border-cyan-400/5">
+                <h3 className="text-sm md:text-base uppercase tracking-[4px] text-white flex items-center gap-3 orf">
+                  <CheckCircle2 className="w-5 h-5 text-cyan-400" />
+                  Validation //{" "}
+                  <span className="text-cyan-400">Test_Cases</span>
                 </h3>
                 <button
                   type="button"
-                  className="btn btn-primary btn-sm"
+                  className="cp-btn bg-cyan-400/10 border border-cyan-400/40 text-cyan-400 px-4 py-2 hover:bg-cyan-400 hover:text-black transition-all flex items-center gap-2"
                   onClick={() => appendTestCase({ input: "", output: "" })}
                 >
-                  <Plus className="w-4 h-4 mr-1" /> Add Test Case
+                  <Plus className="w-4 h-4" /> [ ADD_NEW_CASE ]
                 </button>
               </div>
-              <div className="space-y-6">
+
+              <div className="space-y-10">
                 {testCaseFields.map((field, index) => (
-                  <div key={field.id} className="card bg-base-100 shadow-md">
-                    <div className="card-body p-4 md:p-6">
-                      <div className="flex justify-between items-center mb-4">
-                        <h4 className="text-base md:text-lg font-semibold">
-                          Test Case #{index + 1}
+                  <div
+                    key={field.id}
+                    className="relative pl-8 border-l-2 border-cyan-400/10 group"
+                  >
+                    {/* Test Case Number Badge */}
+                    <div className="absolute -left-[11px] top-0 w-5 h-5 bg-[#0D1424] border-2 border-cyan-400 flex items-center justify-center text-[9px] text-cyan-400 font-bold">
+                      {index + 1}
+                    </div>
+
+                    <div className="bg-black/30 border border-cyan-400/5 p-5 md:p-8 hover:border-cyan-400/20 transition-colors">
+                      <div className="flex justify-between items-center mb-6">
+                        <h4 className="jbm text-[10px] uppercase tracking-[2px] text-cyan-400/80">
+                          Instance_Log :: Case_0{index + 1}
                         </h4>
                         <button
                           type="button"
-                          className="btn btn-ghost btn-sm text-error"
+                          className="text-[9px] uppercase tracking-widest text-poppy/60 hover:text-poppy flex items-center gap-2 transition-colors"
                           onClick={() => removeTestCase(index)}
                           disabled={testCaseFields.length === 1}
                         >
-                          <Trash2 className="w-4 h-4 mr-1" /> Remove
+                          <Trash2 className="w-3 h-3" /> [ TERMINATE ]
                         </button>
                       </div>
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
-                        <div className="form-control">
-                          <label className="label">
-                            <span className="label-text font-medium">
-                              Input
-                            </span>
+
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-10">
+                        {/* INPUT FIELD */}
+                        <div className="space-y-3">
+                          <label className="text-[9px] uppercase tracking-[2px] text-slate-500 block">
+                            Standard_Input _
                           </label>
                           <textarea
-                            className="textarea textarea-bordered min-h-24 w-full p-3 resize-y"
+                            className="cp-input w-full min-h-28 px-4 py-3 text-xs md:text-sm bg-black/40 border-cyan-400/10 focus:border-cyan-400/40"
                             {...register(`testcases.${index}.input`)}
-                            placeholder="Enter test case input"
+                            placeholder="0x00... Enter Input Stream"
                           />
                           {errors.testcases?.[index]?.input && (
-                            <label className="label">
-                              <span className="label-text-alt text-error">
-                                {errors.testcases[index].input.message}
-                              </span>
-                            </label>
+                            <p className="text-[9px] text-poppy uppercase tracking-tighter">
+                              !! {errors.testcases[index].input.message}
+                            </p>
                           )}
                         </div>
-                        <div className="form-control">
-                          <label className="label">
-                            <span className="label-text font-medium">
-                              Expected Output
-                            </span>
+
+                        {/* OUTPUT FIELD */}
+                        <div className="space-y-3">
+                          <label className="text-[9px] uppercase tracking-[2px] text-slate-500 block">
+                            Expected_Result _
                           </label>
                           <textarea
-                            className="textarea textarea-bordered min-h-24 w-full p-3 resize-y"
+                            className="cp-input w-full min-h-28 px-4 py-3 text-xs md:text-sm bg-black/40 border-cyan-400/10 focus:border-cyan-400/40"
                             {...register(`testcases.${index}.output`)}
-                            placeholder="Enter expected output"
+                            placeholder="0x01... Define Expected Return"
                           />
                           {errors.testcases?.[index]?.output && (
-                            <label className="label">
-                              <span className="label-text-alt text-error">
-                                {errors.testcases[index].output.message}
-                              </span>
-                            </label>
+                            <p className="text-[9px] text-poppy uppercase tracking-tighter">
+                              !! {errors.testcases[index].output.message}
+                            </p>
                           )}
                         </div>
                       </div>
@@ -813,164 +803,139 @@ function CreateProblemForm() {
                   </div>
                 ))}
               </div>
+
+              {/* Global Section Error */}
               {errors.testcases && !Array.isArray(errors.testcases) && (
-                <div className="mt-2">
-                  <span className="text-error text-sm">
-                    {errors.testcases.message}
-                  </span>
+                <div className="mt-8 p-4 bg-poppy/5 border border-poppy/20 text-poppy text-[10px] uppercase tracking-widest jbm animate-pulse">
+                  Critical Logic Error: {errors.testcases.message}
                 </div>
               )}
             </div>
 
             {/* Code Editor Sections */}
-            <div className="space-y-8">
+            <div className="space-y-12">
               {["JAVASCRIPT", "PYTHON", "JAVA"].map((language) => (
                 <div
                   key={language}
-                  className="card bg-base-200 p-4 md:p-6 shadow-md"
+                  className="bg-black/20 border-l-4 border-cyan-400/30 p-6 md:p-10 relative overflow-hidden"
                 >
-                  <h3 className="text-lg md:text-xl font-semibold mb-6 flex items-center gap-2">
-                    <Code2 className="w-5 h-5" />
+                  {/* Decorative Background ID */}
+                  <div className="absolute top-0 right-0 p-2 opacity-[0.02] pointer-events-none orf text-6xl">
                     {language}
+                  </div>
+
+                  <h3 className="orf text-xl md:text-2xl text-white mb-10 flex items-center gap-4">
+                    <Code2 className="w-6 h-6 text-cyan-400 shadow-[0_0_10px_#00f5ff55]" />
+                    LANGUAGE_MODULE //{" "}
+                    <span className="text-cyan-400">{language}</span>
                   </h3>
 
-                  <div className="space-y-6">
-                    {/* Starter Code */}
-                    <div className="card bg-base-100 shadow-md">
-                      <div className="card-body p-4 md:p-6">
-                        <h4 className="font-semibold text-base md:text-lg mb-4">
-                          Starter Code Template
+                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
+                    {/* Starter Code Editor */}
+                    <div className="space-y-4">
+                      <div className="flex justify-between items-end">
+                        <h4 className="jbm text-[10px] uppercase tracking-[2px] text-cyan-400/60">
+                          01 // Starter_Code_Template _
                         </h4>
-                        <div className="border rounded-md overflow-hidden">
-                          <Controller
-                            name={`codeSnippets.${language}`}
-                            control={control}
-                            render={({ field }) => (
-                              <Editor
-                                height="300px"
-                                language={language.toLowerCase()}
-                                theme="vs-dark"
-                                value={field.value}
-                                onChange={field.onChange}
-                                options={{
-                                  minimap: { enabled: false },
-                                  fontSize: 14,
-                                  lineNumbers: "on",
-                                  roundedSelection: false,
-                                  scrollBeyondLastLine: false,
-                                  automaticLayout: true,
-                                }}
-                              />
-                            )}
-                          />
-                        </div>
-                        {errors.codeSnippets?.[language] && (
-                          <div className="mt-2">
-                            <span className="text-error text-sm">
-                              {errors.codeSnippets[language].message}
-                            </span>
-                          </div>
-                        )}
+                      </div>
+                      <div className="border border-cyan-400/20 shadow-inner bg-black/40 p-1">
+                        <Controller
+                          name={`codeSnippets.${language}`}
+                          control={control}
+                          render={({ field }) => (
+                            <Editor
+                              height="350px"
+                              language={language.toLowerCase()}
+                              theme="vs-dark"
+                              value={field.value}
+                              onChange={field.onChange}
+                              options={{
+                                minimap: { enabled: false },
+                                fontSize: 13,
+                                fontFamily: "JetBrains Mono",
+                                lineNumbers: "on",
+                                scrollBeyondLastLine: false,
+                                automaticLayout: true,
+                                padding: { top: 10 },
+                              }}
+                            />
+                          )}
+                        />
                       </div>
                     </div>
 
-                    {/* Reference Solution */}
-                    <div className="card bg-base-100 shadow-md">
-                      <div className="card-body p-4 md:p-6">
-                        <h4 className="font-semibold text-base md:text-lg mb-4 flex items-center gap-2">
-                          <CheckCircle2 className="w-5 h-5 text-success" />
-                          Reference Solution
+                    {/* Reference Solution Editor */}
+                    <div className="space-y-4">
+                      <div className="flex justify-between items-end">
+                        <h4 className="jbm text-[10px] uppercase tracking-[2px] text-success/60 flex items-center gap-2">
+                          <CheckCircle2 className="w-3 h-3" /> 02 //
+                          Reference_Solution _
                         </h4>
-                        <div className="border rounded-md overflow-hidden">
-                          <Controller
-                            name={`referenceSolutions.${language}`}
-                            control={control}
-                            render={({ field }) => (
-                              <Editor
-                                height="300px"
-                                language={language.toLowerCase()}
-                                theme="vs-dark"
-                                value={field.value}
-                                onChange={field.onChange}
-                                options={{
-                                  minimap: { enabled: false },
-                                  fontSize: 14,
-                                  lineNumbers: "on",
-                                  roundedSelection: false,
-                                  scrollBeyondLastLine: false,
-                                  automaticLayout: true,
-                                }}
-                              />
-                            )}
-                          />
-                        </div>
-                        {errors.referenceSolutions?.[language] && (
-                          <div className="mt-2">
-                            <span className="text-error text-sm">
-                              {errors.referenceSolutions[language].message}
-                            </span>
-                          </div>
-                        )}
+                      </div>
+                      <div className="border border-success/20 shadow-inner bg-black/40 p-1">
+                        <Controller
+                          name={`referenceSolutions.${language}`}
+                          control={control}
+                          render={({ field }) => (
+                            <Editor
+                              height="350px"
+                              language={language.toLowerCase()}
+                              theme="vs-dark"
+                              value={field.value}
+                              onChange={field.onChange}
+                              options={{
+                                minimap: { enabled: false },
+                                fontSize: 13,
+                                fontFamily: "JetBrains Mono",
+                                lineNumbers: "on",
+                                scrollBeyondLastLine: false,
+                                automaticLayout: true,
+                                padding: { top: 10 },
+                              }}
+                            />
+                          )}
+                        />
                       </div>
                     </div>
 
-                    {/* Examples */}
-                    <div className="card bg-base-100 shadow-md">
-                      <div className="card-body p-4 md:p-6">
-                        <h4 className="font-semibold text-base md:text-lg mb-4">
-                          Example
-                        </h4>
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
-                          <div className="form-control">
-                            <label className="label">
-                              <span className="label-text font-medium">
-                                Input
-                              </span>
-                            </label>
-                            <textarea
-                              className="textarea textarea-bordered min-h-20 w-full p-3 resize-y"
-                              {...register(`example.${language}.input`)}
-                              placeholder="Example input"
-                            />
-                            {errors.example?.[language]?.input && (
-                              <label className="label">
-                                <span className="label-text-alt text-error">
-                                  {errors.example[language].input.message}
-                                </span>
-                              </label>
-                            )}
-                          </div>
-                          <div className="form-control">
-                            <label className="label">
-                              <span className="label-text font-medium">
-                                Output
-                              </span>
-                            </label>
-                            <textarea
-                              className="textarea textarea-bordered min-h-20 w-full p-3 resize-y"
-                              {...register(`example.${language}.output`)}
-                              placeholder="Example output"
-                            />
-                            {errors.example?.[language]?.output && (
-                              <label className="label">
-                                <span className="label-text-alt text-error">
-                                  {errors.example[language].output.message}
-                                </span>
-                              </label>
-                            )}
-                          </div>
-                          <div className="form-control md:col-span-2">
-                            <label className="label">
-                              <span className="label-text font-medium">
-                                Explanation
-                              </span>
-                            </label>
-                            <textarea
-                              className="textarea textarea-bordered min-h-24 w-full p-3 resize-y"
-                              {...register(`example.${language}.explanation`)}
-                              placeholder="Explain the example"
-                            />
-                          </div>
+                    {/* Examples Section - Spans Full Width */}
+                    <div className="lg:col-span-2 bg-cyan-400/5 border border-cyan-400/10 p-6 md:p-8 space-y-8">
+                      <h4 className="jbm text-[10px] uppercase tracking-[2px] text-cyan-400/80">
+                        03 // Example_Metadata_Module _
+                      </h4>
+
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div className="space-y-3">
+                          <label className="text-[9px] uppercase tracking-[2px] text-slate-500">
+                            Sample_Input _
+                          </label>
+                          <textarea
+                            className="cp-input w-full min-h-24 px-4 py-3 bg-black/40"
+                            {...register(`example.${language}.input`)}
+                            placeholder="0x00... Input"
+                          />
+                        </div>
+
+                        <div className="space-y-3">
+                          <label className="text-[9px] uppercase tracking-[2px] text-slate-500">
+                            Sample_Output _
+                          </label>
+                          <textarea
+                            className="cp-input w-full min-h-24 px-4 py-3 bg-black/40"
+                            {...register(`example.${language}.output`)}
+                            placeholder="0x01... Output"
+                          />
+                        </div>
+
+                        <div className="md:col-span-2 space-y-3">
+                          <label className="text-[9px] uppercase tracking-[2px] text-slate-500">
+                            Logic_Explanation _
+                          </label>
+                          <textarea
+                            className="cp-input w-full min-h-28 px-4 py-3 bg-black/40"
+                            {...register(`example.${language}.explanation`)}
+                            placeholder="Describe why the above input produces the specific output sequence..."
+                          />
                         </div>
                       </div>
                     </div>
@@ -980,69 +945,123 @@ function CreateProblemForm() {
             </div>
 
             {/* Additional Information */}
-            <div className="card bg-base-200 p-4 md:p-6 shadow-md">
-              <h3 className="text-lg md:text-xl font-semibold mb-6 flex items-center gap-2">
-                <Lightbulb className="w-5 h-5 text-warning" />
-                Additional Information
-              </h3>
-              <div className="space-y-6">
-                <div className="form-control">
-                  <label className="label">
-                    <span className="label-text font-medium">Constraints</span>
-                  </label>
+            <div className="bg-black/20 border border-amber-400/10 p-6 md:p-8 relative">
+              {/* Section Header */}
+              <div className="flex items-center justify-between mb-8 pb-4 border-b border-amber-400/10">
+                <h3 className="text-sm md:text-base uppercase tracking-[4px] text-white flex items-center gap-3 orf">
+                  <Lightbulb className="w-5 h-5 text-amber-400 shadow-[0_0_10px_rgba(251,191,36,0.2)]" />
+                  SUPPLEMENTAL //{" "}
+                  <span className="text-amber-400">DATA_DOCS</span>
+                </h3>
+                <span className="jbm text-[9px] text-amber-400/40 uppercase tracking-widest">
+                  Optional_Parameters // Active
+                </span>
+              </div>
+
+              <div className="space-y-10">
+                {/* Constraints Field */}
+                <div className="space-y-3">
+                  <div className="flex justify-between items-center">
+                    <label className="text-[11px] uppercase tracking-[2px] text-amber-400/60 jbm flex items-center gap-2">
+                      <span className="w-1.5 h-1.5 bg-amber-400 animate-pulse"></span>{" "}
+                      Logic_Constraints _
+                    </label>
+                    <span className="text-[9px] text-slate-600 jbm">
+                      [ REQUIRED ]
+                    </span>
+                  </div>
                   <textarea
-                    className="textarea textarea-bordered min-h-24 w-full p-3 resize-y"
+                    className="cp-input w-full min-h-28 px-4 py-3 bg-black/40 border-amber-400/10 focus:border-amber-400/40 cp-scroll jbm text-sm"
                     {...register("constraints")}
-                    placeholder="Enter problem constraints"
+                    placeholder="e.g., 1 <= N <= 10^5..."
                   />
                   {errors.constraints && (
-                    <label className="label">
-                      <span className="label-text-alt text-error">
-                        {errors.constraints.message}
-                      </span>
-                    </label>
+                    <p className="text-[9px] text-poppy uppercase tracking-tighter jbm mt-1">
+                      !! ERROR: {errors.constraints.message}
+                    </p>
                   )}
                 </div>
-                <div className="form-control">
-                  <label className="label">
-                    <span className="label-text font-medium">
-                      Hints (Optional)
-                    </span>
+
+                {/* Hints Field */}
+                <div className="space-y-3">
+                  <label className="text-[11px] uppercase tracking-[2px] text-slate-500 jbm">
+                    Optimization_Hints _
                   </label>
                   <textarea
-                    className="textarea textarea-bordered min-h-24 w-full p-3 resize-y"
+                    className="cp-input w-full min-h-28 px-4 py-3 bg-black/40 border-white/5 focus:border-amber-400/40 cp-scroll jbm text-sm"
                     {...register("hints")}
-                    placeholder="Enter hints for solving the problem"
+                    placeholder="Suggest potential algorithmic approaches..."
                   />
                 </div>
-                <div className="form-control">
-                  <label className="label">
-                    <span className="label-text font-medium">
-                      Editorial (Optional)
+
+                {/* Editorial Field */}
+                <div className="space-y-3">
+                  <div className="flex justify-between items-center">
+                    <label className="text-[11px] uppercase tracking-[2px] text-slate-500 jbm">
+                      System_Editorial // Full_Solution_Walkthrough _
+                    </label>
+                    <span className="text-[9px] text-slate-600 jbm">
+                      [ MARKDOWN_SUPPORTED ]
                     </span>
-                  </label>
+                  </div>
                   <textarea
-                    className="textarea textarea-bordered min-h-32 w-full p-3 resize-y"
+                    className="cp-input w-full min-h-48 px-4 py-3 bg-black/40 border-white/5 focus:border-cyan-400/40 cp-scroll jbm text-sm"
                     {...register("editorial")}
-                    placeholder="Enter problem editorial/solution explanation"
+                    placeholder="Explain the optimal time complexity and step-by-step logic..."
                   />
                 </div>
               </div>
             </div>
 
-            <div className="card-actions justify-end pt-4 border-t">
-              <button type="submit" className="btn btn-primary btn-lg gap-2">
-                {isLoading ? (
-                  <span className="loading loading-spinner text-white"></span>
-                ) : (
-                  <>
-                    <CheckCircle2 className="w-5 h-5" />
-                    Create Problem
-                  </>
-                )}
-              </button>
+            <div className="mt-12 pt-8 border-t border-cyan-400/20 flex flex-col md:flex-row justify-between items-center gap-6">
+              {/* System Status Readout */}
+              <div className="jbm text-[10px] space-y-1 text-cyan-400/40 uppercase tracking-[2px]">
+                <div className="flex items-center gap-2">
+                  <span className="w-1.5 h-1.5 bg-cyan-400 rounded-full animate-ping"></span>
+                  Ready for Deployment
+                </div>
+                <div className="pl-3.5">Package Size: Optimized</div>
+              </div>
+
+              <div className="card-actions justify-end w-full md:w-auto">
+                <button
+                  type="submit"
+                  disabled={isLoading}
+                  className={`
+        group relative overflow-hidden px-10 py-4 orf font-black tracking-tighter transition-all duration-500
+        ${
+          isLoading
+            ? "bg-slate-800 text-slate-500 border border-slate-700 cursor-not-allowed"
+            : "bg-cyan-400 text-black border border-cyan-300 hover:bg-white hover:shadow-[0_0_30px_rgba(0,245,255,0.5)] active:scale-95"
+        }
+      `}
+                >
+                  {/* Glitch Effect Overlay (on hover) */}
+                  <span className="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300"></span>
+
+                  <div className="relative flex items-center gap-3">
+                    {isLoading ? (
+                      <>
+                        <span className="loading loading-spinner loading-sm"></span>
+                        <span className="animate-pulse">
+                          COMMITTING_CHANGES...
+                        </span>
+                      </>
+                    ) : (
+                      <>
+                        <CheckCircle2 className="w-5 h-5 transition-transform group-hover:scale-110" />
+                        <span className="text-lg">COMMIT_TO_DATABASE</span>
+                      </>
+                    )}
+                  </div>
+                </button>
+              </div>
             </div>
           </form>
+        </div>
+
+        <div className="absolute top-0 right-0 p-4 opacity-[0.03] pointer-events-none">
+          <FileText size={400} />
         </div>
       </div>
     </div>
