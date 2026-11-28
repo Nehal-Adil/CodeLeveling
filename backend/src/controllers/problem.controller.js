@@ -4,6 +4,22 @@ import { and, eq } from "drizzle-orm";
 import { problemSolved } from "../db/schema/problemSolved.js";
 import { getJudge0languageId, pollBatchResults, submitBatch } from "../utils/judge0.utils.js";
 
+const publicProblemFields = {
+  id: problems.id,
+  title: problems.title,
+  description: problems.description,
+  difficulty: problems.difficulty,
+  tags: problems.tags,
+  userId: problems.userId,
+  example: problems.example,
+  constraints: problems.constraints,
+  hints: problems.hints,
+  editorial: problems.editorial,
+  codeSnippets: problems.codeSnippets,
+  createdAt: problems.createdAt,
+  updatedAt: problems.updatedAt,
+};
+
 const createProblem = async (req, res) => {
   const {
     title,
@@ -24,7 +40,7 @@ const createProblem = async (req, res) => {
   try {
     for (const [language, solutionCode] of Object.entries(referenceSolutions)) {
       const languageId = getJudge0languageId(language);
-      console.log("languageId: ", languageId);
+      // console.log("languageId: ", languageId);
 
       if (!languageId) {
         return res.status(400).json({ message: `${language} is not supperted yet` });
@@ -46,8 +62,6 @@ const createProblem = async (req, res) => {
       for (let i = 0; i < results.length; i++) {
         const result = results[i];
         console.log("Result------", result);
-
-        // console.log(`Testcase ${i+1} and language ${language} -------- result ${JSON.stringify(result.status.description)}`)
 
         if (result.status.id !== 3) {
           return res
@@ -82,17 +96,14 @@ const createProblem = async (req, res) => {
     });
   } catch (error) {
     console.error("Error in createProblem:", error);
-    // console.error("PG cause:", error.cause);
     res.status(500).json({ message: "Internal Server Error" });
   }
-
-  // enhancement: convert submission to chunks of 20
 };
 
 const getAllProblems = async (req, res) => {
   try {
     const rows = await db
-      .select({ problem: problems, solved: problemSolved })
+      .select({ problem: publicProblemFields, solved: problemSolved })
       .from(problems)
       .leftJoin(
         problemSolved,
@@ -135,7 +146,12 @@ const getProblemById = async (req, res) => {
   const { id } = req.params;
 
   try {
-    const [problem] = await db.select().from(problems).where(eq(problems.id, id)).limit(1);
+    const [problem] = await db
+      .select(publicProblemFields)
+      .from(problems)
+      .where(eq(problems.id, id))
+      .limit(1);
+
     if (!problem) {
       return res.status(404).json({ message: "Problem not found" });
     }
@@ -152,6 +168,10 @@ const getProblemById = async (req, res) => {
 };
 
 const updateProblem = async (req, res) => {
+  if (req.user.role !== "ADMIN") {
+    return res.status(403).json({ message: "Unauthorized - User is not an admin" });
+  }
+
   const { id } = req.params;
   const {
     title,
@@ -198,6 +218,10 @@ const updateProblem = async (req, res) => {
 };
 
 const deleteProblem = async (req, res) => {
+  if (req.user.role !== "ADMIN") {
+    return res.status(403).json({ message: "Unauthorized - User is not an admin" });
+  }
+
   const { id } = req.params;
 
   try {
@@ -223,7 +247,7 @@ const getSolvedProblemsByUser = async (req, res) => {
   try {
     const solvedProblems = await db
       .select({
-        problem: problems,
+        problem: publicProblemFields,
         solved: problemSolved,
       })
       .from(problems)

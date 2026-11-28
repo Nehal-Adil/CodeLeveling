@@ -50,11 +50,13 @@ function Problem() {
   useEffect(() => {
     if (problem) {
       setCode(problem.codeSnippets?.[selectedLanguage] || "");
+      // Build sample test cases preview from problem.example
+      const examples = problem.example ? Object.values(problem.example) : [];
       setTestCases(
-        problem.testcases?.map((tc) => ({
-          input: tc.input,
-          output: tc.output,
-        })) || [],
+        examples.map((ex) => ({
+          input: ex.input,
+          output: ex.output,
+        })),
       );
     }
   }, [problem, selectedLanguage]);
@@ -79,14 +81,9 @@ function Problem() {
 
   const handleRunCode = (e) => {
     e.preventDefault();
-    try {
-      const language_id = getJudge0languageId(selectedLanguage);
-      const stdin = problem.testcases.map((tc) => tc.input);
-      const expected_outputs = problem.testcases.map((tc) => tc.output);
-      executeCode(code, language_id, stdin, expected_outputs, id);
-    } catch (error) {
-      console.log("Error executing code", error);
-    }
+    const language_id = getJudge0languageId(selectedLanguage);
+    if (!language_id) return;
+    executeCode(code, language_id, id);
   };
 
   const renderTabContent = () => {
