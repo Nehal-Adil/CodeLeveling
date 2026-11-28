@@ -31,7 +31,7 @@ function Sidebar({
           className="orf text-sm font-black text-cyan-400 tracking-[1px]"
           style={{ textShadow: "0 0 16px rgba(0,245,255,0.3)" }}
         >
-          CODE<span style={{ color: "#ffb800" }}>//</span>NEXUS
+          CODE<span style={{ color: "#ffb800" }}>//</span>LEVELING
         </div>
         <div className="flex items-center gap-1.5 mt-1.5">
           <div className="cp-pulse w-1.5 h-1.5 rounded-full bg-cyan-400" />

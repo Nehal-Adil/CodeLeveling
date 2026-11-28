@@ -5,7 +5,7 @@ import { useNavigate } from "react-router-dom";
 
 const FAQS = [
   {
-    q: "Is CODE//NEXUS beginner friendly?",
+    q: "Is CODE//LEVELING beginner friendly?",
     a: "Absolutely. The platform is built for all skill levels. Problems are tagged by difficulty and topic — start from Arrays and Two Pointers, work your way up to Dynamic Programming and Graph algorithms. Your dashboard tracks every step.",
   },
   {
@@ -13,7 +13,7 @@ const FAQS = [
     a: "You can browse problems without an account. But to execute code, track progress, and unlock streaks you'll need to sign up — it's free and takes 30 seconds.",
   },
   {
-    q: "Is CODE//NEXUS free to use?",
+    q: "Is CODE//LEVELING free to use?",
     a: "Core features — code execution, problem library, progress tracking — are completely free. Premium tiers unlock curated learning paths, interview simulations, and detailed complexity analysis.",
   },
   {
@@ -56,8 +56,8 @@ function FAQ() {
           </h2>
           <p className="font-mono text-md text-slate-500 max-w-xl mx-auto leading-relaxed">
             Find answers to common questions about{" "}
-            <span className="text-cyan-500/70">CODE//NEXUS</span> and discover
-            how the platform accelerates your algorithm mastery.
+            <span className="text-cyan-500/70">CODE//LEVELING</span> and
+            discover how the platform accelerates your algorithm mastery.
           </p>
         </div>
 
