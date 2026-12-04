@@ -11,10 +11,24 @@ import playlistRouter from "./routes/playlist.route.js";
 
 const app = express();
 
-// middleware
+// Required when behind reverse proxies (Render, Railway, Vercel, Nginx) so secure cookies work
+app.set("trust proxy", 1);
+
+// 1. Dynamic Production CORS
+const allowedOrigins = (process.env.CORS_ORIGIN || "http://localhost:5173")
+  .split(",")
+  .map((origin) => origin.trim());
+
 app.use(
   cors({
-    origin: "http://localhost:5173",
+    origin: (origin, callback) => {
+      // Allow requests with no origin (e.g., mobile apps, curl, health checks)
+      if (!origin) return callback(null, true);
+      if (allowedOrigins.includes(origin)) {
+        return callback(null, true);
+      }
+      return callback(new Error(`CORS blocked for origin: ${origin}`));
+    },
     credentials: true,
   })
 );
@@ -22,6 +36,15 @@ app.use(
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
+
+// 2. Health-Check Endpoint (keeps Neon asleep during routine uptime pings)
+app.get("/health", (req, res) => {
+  res.status(200).json({
+    status: "ok",
+    uptime: process.uptime(),
+    timestamp: new Date().toISOString(),
+  });
+});
 
 app.get("/", (req, res) => {
   res.json({ message: "Code Leveling api is running!" });
