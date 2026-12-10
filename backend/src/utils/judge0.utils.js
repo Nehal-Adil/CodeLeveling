@@ -21,46 +21,51 @@ export const getJudge0languageName = (languageId) => {
   return language_name[languageId] || "Unknown";
 };
 
+const getJudge0Headers = () => {
+  const headers = { "Content-Type": "application/json" };
+  if (process.env.JUDGE0_API_KEY) {
+    headers["X-Auth-Token"] = process.env.JUDGE0_API_KEY;
+  }
+  return headers;
+};
+
 export const submitBatch = async (submissions) => {
   try {
-    console.log("Submitting payload:", JSON.stringify({ submissions }, null, 2));
-    console.log("Submitting batch with: ", submissions.length, "submissions");
-
     const { data } = await axios.post(
       `${process.env.JUDGE0_API_URL}/submissions/batch?base64_encoded=false`,
-      { submissions }
+      { submissions },
+      { headers: getJudge0Headers() }
     );
 
-    console.log("Submission Results: ", data);
-
-    return data; // [{token}, {token}, {token}]
+    return data;
   } catch (error) {
     console.error("submitBatch Error:", error.response?.data || error.message);
     throw new Error(`Judge0 batch submission failed: ${error.message}`);
   }
 };
 
-const sleep = (ms) => {
-  return new Promise((resolve) => setTimeout(resolve, ms));
-};
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 export const pollBatchResults = async (tokens) => {
-  while (true) {
+  let attempts = 0;
+
+  while (attempts < 20) {
     const { data } = await axios.get(`${process.env.JUDGE0_API_URL}/submissions/batch`, {
       params: {
         tokens: tokens.join(","),
         base64_encoded: false,
       },
+      headers: getJudge0Headers(),
     });
 
-    console.log("Poll Batch Results: ", data);
-
     const results = data.submissions;
-
     const isAllDone = results.every((result) => result.status.id !== 1 && result.status.id !== 2);
 
     if (isAllDone) return results;
 
+    attempts++;
     await sleep(1000);
   }
+
+  throw new Error("Judge0 execution timed out");
 };
